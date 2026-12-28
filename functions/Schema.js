@@ -1,6 +1,6 @@
-// schema.js
-import { getSupabaseClient, getSupabaseConfig } from "./supabase.config.js";
-import { getFirebaseRealtimeDb, getFirebaseConfig } from "./firebase.config.js";
+// functions/Schema.js
+import { getSupabaseClient, getSupabaseConfig } from "./SUPABASE_CONFIG.js";
+import { getFirebaseRealtimeDb, getFirebaseConfig } from "./FIREBASE_CONFIG.JS";
 import { ref, get, set, child } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
 export const GOMUTION_SCHEMA = Object.freeze({
