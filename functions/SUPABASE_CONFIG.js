@@ -1,7 +1,7 @@
-// supabase.config.js
+// functions/SUPABASE_CONFIG.js
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-const SUPABASE_ENV_KEY = "GOMUTION_SUPABASE_CONFIG";
+const SUPABASE_ENV_KEY = "SUPABASE_CONFIG";
 
 function parseSupabaseEnvConfig(envSource) {
   const raw =
