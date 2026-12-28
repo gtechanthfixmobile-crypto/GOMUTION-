@@ -1,1 +1,416 @@
-ndị
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070e" />
+  <title>Inventor Profile &amp; Dossier — GOMUTION</title>
+  <link rel="icon" type="image/png" href="/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
+  <link rel="stylesheet" href="/users_page_assets/All_css/global.css" onerror="this.remove()" />
+  <script src="/users_page_assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
+  <script src="./schema.js"></script>
+  <script src="./settings.js"></script>
+  <script type="application/ld+json" id="personJsonLd">{}</script>
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: #0b101d;
+      --surface-2: #121a2e;
+      --border: rgba(59, 130, 246, 0.24);
+      --text: #f4f7fb;
+      --muted: #8b9bb4;
+      --grad: linear-gradient(115deg, #ef4444 0%, #2563eb 100%);
+    }
+    html[data-theme="midnight"] { --bg: #090d1a; --surface: #11182c; --surface-2: #1a2440; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 7, 14, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1020px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 900; letter-spacing: 0.08em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+    .nav-links { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 0.84rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn.primary { background: var(--grad); border: none; color: #fff; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 20px 72px; display: grid; gap: 20px; }
+    .banner-wrap {
+      position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .banner-img { width: 100%; height: 190px; object-fit: cover; display: block; opacity: 0.65; }
+    .hero-overlay { padding: 20px 22px; display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; background: linear-gradient(180deg, transparent, rgba(5, 7, 14, 0.96)); }
+    .avatar-lg, .logo-badge {
+      width: 76px; height: 76px; border-radius: 18px; object-fit: cover;
+      border: 2px solid rgba(96, 165, 250, 0.55); background: var(--surface-2);
+    }
+    .handle { color: #60a5fa; font-weight: 700; font-size: 0.9rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: grid; gap: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    label { display: grid; gap: 5px; font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .entry-list { display: grid; gap: 10px; }
+    .entry-item {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.16); display: grid; gap: 6px;
+    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    .toggle-row:last-child { border-bottom: none; }
+    .status { font-size: 0.86rem; color: #93c5fd; min-height: 1.2em; }
+    .status.error { color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/index.html">
+        <img src="/assets/Gallery/gomution-logo.jpg" alt="GOMUTION" onerror="this.src='/uploaded_asset/gallery/IMG_20261213_005206_467.png'" />
+        <span>GOMUTION</span>
+      </a>
+      <nav class="nav-links" aria-label="Profile navigation">
+        <a class="btn" href="/index.html">Home</a>
+        <a class="btn" href="/users_page_assets/stream/feed-stream.html">Feed Stream</a>
+        <a class="btn" href="/users-page-assets/authentication/siginIN.html" id="authActionLink">Sign In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="banner-wrap">
+      <img class="banner-img" id="bannerPreview" src="/uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="Profile banner" />
+      <div class="hero-overlay">
+        <img class="avatar-lg" id="avatarPreview" src="/assets/Gallery/gomution-logo.jpg" alt="Inventor avatar" />
+        <img class="logo-badge" id="logoPreview" src="/assets/Gallery/gomution-logo.jpg" alt="Brand logo" />
+        <div>
+          <h1 id="displayNameHeading">Inventor Profile</h1>
+          <div class="handle" id="handleLabel">@gomution_builder</div>
+          <div class="status" id="sessionNotice"></div>
+        </div>
+      </div>
+    </section>
+
+    <form class="card" id="profileForm">
+      <h2>1. Identity &amp; Search Discoverability</h2>
+      <div class="grid-3">
+        <label>Display Name <input type="text" id="displayNameInput" required maxlength="64" /></label>
+        <label>Legal Name <input type="text" id="legalNameInput" maxlength="100" /></label>
+        <label>Role / Title <input type="text" id="roleInput" maxlength="64" /></label>
+      </div>
+      <div class="grid-3">
+        <label>Craft Category <input type="text" id="craftCategoryInput" maxlength="64" /></label>
+        <label>Origin <input type="text" id="originInput" maxlength="100" /></label>
+        <label>Current Location <input type="text" id="locationInput" maxlength="80" /></label>
+      </div>
+      <div class="grid-2">
+        <label>Aliases (comma-separated) <input type="text" id="aliasesInput" /></label>
+        <label>Search / SEO Tags (comma-separated) <input type="text" id="tagsInput" /></label>
+      </div>
+      <label>Headline <input type="text" id="headlineInput" maxlength="140" /></label>
+      <label>Short Bio <textarea id="bioInput" maxlength="400"></textarea></label>
+
+      <h2>2. Branding Media</h2>
+      <div class="grid-3">
+        <label>Avatar URL <input type="url" id="avatarInput" /></label>
+        <label>Banner URL <input type="url" id="bannerInput" /></label>
+        <label>Brand / Lab Logo URL <input type="url" id="logoInput" /></label>
+      </div>
+
+      <h2>3. Business &amp; Lab Profile</h2>
+      <div class="grid-3">
+        <label>Organization / Lab Name <input type="text" id="orgNameInput" maxlength="120" /></label>
+        <label>Business Type <input type="text" id="businessTypeInput" maxlength="64" /></label>
+        <label>Website URL <input type="url" id="businessUrlInput" /></label>
+      </div>
+      <label>Business Description <textarea id="businessDescInput" maxlength="1200"></textarea></label>
+
+      <h2>4. Capabilities &amp; Socials</h2>
+      <div class="grid-2">
+        <label>Core Skills (comma-separated) <input type="text" id="skillsInput" /></label>
+        <label>Hardware Crafts (comma-separated) <input type="text" id="hardwareInput" /></label>
+      </div>
+      <div class="grid-3">
+        <label>Portfolio URL <input type="url" id="portfolioInput" /></label>
+        <label>GitHub URL <input type="url" id="githubInput" /></label>
+        <label>Public Email <input type="email" id="emailInput" /></label>
+      </div>
+
+      <h2>5. Historical Chronology &amp; Inventions</h2>
+      <div class="entry-list" id="chronologyList"></div>
+      <div class="grid-3">
+        <label>Year <input type="number" id="chronYear" placeholder="2026" /></label>
+        <label>Milestone Title <input type="text" id="chronTitle" /></label>
+        <label>Context / Lab <input type="text" id="chronContext" /></label>
+      </div>
+      <button type="button" class="btn" id="addChronBtn">Add Milestone</button>
+
+      <div class="entry-list" id="inventionsList"></div>
+      <div class="grid-3">
+        <label>Invention Title <input type="text" id="invTitle" /></label>
+        <label>Category <input type="text" id="invCategory" placeholder="Audio / Robotics" /></label>
+        <label>Patent / IP Status <input type="text" id="invIpStatus" placeholder="Open Source" /></label>
+      </div>
+      <textarea id="invSummary" placeholder="Historical context & technical summary of the invention..."></textarea>
+      <button type="button" class="btn" id="addInvBtn">Add Invention</button>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px;">
+        <button type="submit" class="btn primary">Save Inventor Dossier</button>
+        <span class="status" id="profileStatus" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="card" id="settingsCard">
+      <h2>6. Settings &amp; Privacy</h2>
+      <label>
+        Theme
+        <select id="themeSelect">
+          <option value="dark">Deep Black</option>
+          <option value="midnight">Midnight Slate</option>
+        </select>
+      </label>
+      <div class="toggle-row"><span>Public Builder Profile</span><input type="checkbox" id="publicProfileToggle" /></div>
+      <div class="toggle-row"><span>Show Inventions Publicly</span><input type="checkbox" id="inventionsToggle" /></div>
+      <div class="toggle-row"><span>Show Business Details</span><input type="checkbox" id="businessToggle" /></div>
+      <div class="toggle-row"><span>Allow Search Indexing (JSON-LD)</span><input type="checkbox" id="indexingToggle" /></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn primary" id="saveSettingsBtn">Save Settings</button>
+        <span class="status" id="settingsStatus" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (async function () {
+      "use strict";
+      const Schema = window.GomutionUserSchema;
+      const Settings = window.GomutionUserSettings;
+      const session = Settings ? Settings.readSession() : null;
+
+      const noticeEl = document.getElementById("sessionNotice");
+      const authLink = document.getElementById("authActionLink");
+      if (!session || !session.authenticated) {
+        noticeEl.textContent = "Local/cached dossier mode. Sign in to sync with Firebase RTDB.";
+      } else {
+        noticeEl.textContent = `Signed in as @${session.uniqueHandle || session.handle || "creator"}`;
+        authLink.textContent = "Switch Account";
+      }
+
+      let profile = Schema
+        ? Schema.createDefaultProfile(session || {})
+        : { handle: "gomution_builder", identity: { displayName: "Inventor" }, branding: {}, businessProfile: {}, capabilities: {}, contactAndSocials: {}, inventorChronology: [], inventions: [] };
+
+      try {
+        const cached = window.localStorage?.getItem(Schema.STORAGE_KEYS.profileCache);
+        if (cached) profile = Schema.createDefaultProfile(Object.assign({}, profile, JSON.parse(cached)));
+      } catch (_e) {}
+
+      const userKey = Settings ? Settings.getUserStorageKey(session) : "";
+      if (userKey && Settings) {
+        const remote = await Settings.rtdbRequest(`users/${userKey}/profile`, "GET");
+        if (remote && typeof remote === "object") {
+          profile = Schema.createDefaultProfile(Object.assign({}, profile, remote));
+        }
+      }
+
+      function splitCsv(val) {
+        return String(val || "").split(",").map((s) => s.trim()).filter(Boolean);
+      }
+
+      function renderLists() {
+        const chronEl = document.getElementById("chronologyList");
+        chronEl.innerHTML = (profile.inventorChronology || []).length
+          ? profile.inventorChronology.map((c) => `<div class="entry-item"><strong>${c.year} — ${Schema.sanitizeHandle ? c.eventTitle : c.eventTitle}</strong><span>${c.institutionOrContext || ""}</span></div>`).join("")
+          : `<div class="entry-item">No historical milestones recorded yet.</div>`;
+
+        const invEl = document.getElementById("inventionsList");
+        invEl.innerHTML = (profile.inventions || []).length
+          ? profile.inventions.map((inv) => `<div class="entry-item"><strong>${inv.title} (${inv.yearCreated}) • ${inv.patentOrIpStatus}</strong><p>${inv.summary || ""}</p></div>`).join("")
+          : `<div class="entry-item">No inventions documented yet.</div>`;
+      }
+
+      function updateJsonLd() {
+        const prefs = Settings ? Settings.loadLocalSettings() : { enableSearchIndexing: true };
+        const el = document.getElementById("personJsonLd");
+        if (!el) return;
+        el.textContent = prefs.enableSearchIndexing === false
+          ? "{}"
+          : JSON.stringify(Schema.buildPersonJsonLd(profile, window.location.href));
+      }
+
+      function paint() {
+        document.getElementById("displayNameHeading").textContent = profile.identity.displayName;
+        document.getElementById("handleLabel").textContent = `@${profile.handle}`;
+        document.getElementById("bannerPreview").src = profile.branding.bannerUrl;
+        document.getElementById("avatarPreview").src = profile.branding.avatarUrl;
+        document.getElementById("logoPreview").src = profile.branding.logoUrl;
+
+        document.getElementById("displayNameInput").value = profile.identity.displayName;
+        document.getElementById("legalNameInput").value = profile.identity.legalName;
+        document.getElementById("roleInput").value = profile.identity.role;
+        document.getElementById("craftCategoryInput").value = profile.identity.craftCategory;
+        document.getElementById("originInput").value = profile.identity.origin;
+        document.getElementById("locationInput").value = profile.identity.location;
+        document.getElementById("aliasesInput").value = profile.identity.aliases.join(", ");
+        document.getElementById("tagsInput").value = profile.identity.discoverabilityTags.join(", ");
+        document.getElementById("headlineInput").value = profile.identity.headline;
+        document.getElementById("bioInput").value = profile.identity.bio;
+
+        document.getElementById("avatarInput").value = profile.branding.avatarUrl;
+        document.getElementById("bannerInput").value = profile.branding.bannerUrl;
+        document.getElementById("logoInput").value = profile.branding.logoUrl;
+
+        document.getElementById("orgNameInput").value = profile.businessProfile.organizationName;
+        document.getElementById("businessTypeInput").value = profile.businessProfile.businessType;
+        document.getElementById("businessUrlInput").value = profile.businessProfile.websiteUrl;
+        document.getElementById("businessDescInput").value = profile.businessProfile.description;
+
+        document.getElementById("skillsInput").value = profile.capabilities.skills.join(", ");
+        document.getElementById("hardwareInput").value = profile.capabilities.hardwareCrafts.join(", ");
+        document.getElementById("portfolioInput").value = profile.contactAndSocials.portfolioUrl;
+        document.getElementById("githubInput").value = profile.contactAndSocials.githubUrl;
+        document.getElementById("emailInput").value = profile.contactAndSocials.publicEmail;
+
+        renderLists();
+        updateJsonLd();
+      }
+      paint();
+
+      document.getElementById("addChronBtn").addEventListener("click", () => {
+        const title = document.getElementById("chronTitle").value.trim();
+        if (!title) return;
+        profile.inventorChronology.push({
+          id: `chron_${Date.now()}`,
+          year: Number(document.getElementById("chronYear").value) || new Date().getFullYear(),
+          eventTitle: title,
+          institutionOrContext: document.getElementById("chronContext").value.trim(),
+          description: ""
+        });
+        document.getElementById("chronTitle").value = "";
+        document.getElementById("chronContext").value = "";
+        renderLists();
+      });
+
+      document.getElementById("addInvBtn").addEventListener("click", () => {
+        const title = document.getElementById("invTitle").value.trim();
+        if (!title) return;
+        profile.inventions.push({
+          id: `inv_${Date.now()}`,
+          title,
+          category: document.getElementById("invCategory").value.trim() || "Hardware",
+          patentOrIpStatus: document.getElementById("invIpStatus").value.trim() || "Open Source",
+          summary: document.getElementById("invSummary").value.trim(),
+          yearCreated: new Date().getFullYear()
+        });
+        document.getElementById("invTitle").value = "";
+        document.getElementById("invSummary").value = "";
+        renderLists();
+      });
+
+      document.getElementById("profileForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById("profileStatus");
+        statusEl.classList.remove("error");
+
+        const candidate = Schema.createDefaultProfile(
+          Object.assign({}, profile, {
+            identity: {
+              displayName: document.getElementById("displayNameInput").value,
+              legalName: document.getElementById("legalNameInput").value,
+              role: document.getElementById("roleInput").value,
+              craftCategory: document.getElementById("craftCategoryInput").value,
+              origin: document.getElementById("originInput").value,
+              location: document.getElementById("locationInput").value,
+              aliases: splitCsv(document.getElementById("aliasesInput").value),
+              discoverabilityTags: splitCsv(document.getElementById("tagsInput").value),
+              headline: document.getElementById("headlineInput").value,
+              bio: document.getElementById("bioInput").value
+            },
+            branding: {
+              avatarUrl: document.getElementById("avatarInput").value,
+              bannerUrl: document.getElementById("bannerInput").value,
+              logoUrl: document.getElementById("logoInput").value
+            },
+            businessProfile: {
+              organizationName: document.getElementById("orgNameInput").value,
+              businessType: document.getElementById("businessTypeInput").value,
+              websiteUrl: document.getElementById("businessUrlInput").value,
+              description: document.getElementById("businessDescInput").value
+            },
+            capabilities: {
+              skills: splitCsv(document.getElementById("skillsInput").value),
+              hardwareCrafts: splitCsv(document.getElementById("hardwareInput").value)
+            },
+            contactAndSocials: {
+              portfolioUrl: document.getElementById("portfolioInput").value,
+              githubUrl: document.getElementById("githubInput").value,
+              publicEmail: document.getElementById("emailInput").value
+            },
+            updatedAt: Date.now()
+          })
+        );
+
+        const check = Schema.validateProfilePatch(candidate);
+        if (!check.valid) {
+          statusEl.classList.add("error");
+          statusEl.textContent = check.errors.join(" ");
+          return;
+        }
+
+        profile = candidate;
+        paint();
+        try { window.localStorage?.setItem(Schema.STORAGE_KEYS.profileCache, JSON.stringify(profile)); } catch (_e) {}
+
+        if (userKey && Settings) {
+          await Settings.rtdbRequest(`users/${userKey}/profile`, "PUT", profile);
+          statusEl.textContent = "Inventor dossier saved & synced.";
+        } else {
+          statusEl.textContent = "Inventor dossier saved locally.";
+        }
+      });
+
+      const prefs = Settings ? await Settings.hydrateSettings() : {};
+      document.getElementById("themeSelect").value = prefs.theme || "dark";
+      document.getElementById("publicProfileToggle").checked = prefs.publicProfile !== false;
+      document.getElementById("inventionsToggle").checked = prefs.showInventionsPublicly !== false;
+      document.getElementById("businessToggle").checked = prefs.showBusinessDetails !== false;
+      document.getElementById("indexingToggle").checked = prefs.enableSearchIndexing !== false;
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+        const statusEl = document.getElementById("settingsStatus");
+        const saved = await Settings.saveSettings({
+          theme: document.getElementById("themeSelect").value,
+          publicProfile: document.getElementById("publicProfileToggle").checked,
+          showInventionsPublicly: document.getElementById("inventionsToggle").checked,
+          showBusinessDetails: document.getElementById("businessToggle").checked,
+          enableSearchIndexing: document.getElementById("indexingToggle").checked
+        });
+        updateJsonLd();
+        statusEl.textContent = `Settings saved (${saved.theme}).`;
+      });
+    })();
+  </script>
+</body>
+</html>
