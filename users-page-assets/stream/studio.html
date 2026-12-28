@@ -1,1 +1,311 @@
-no
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GOMUTION — Studio</title>
+  <link rel="stylesheet" href="../../All_css/global.css" onerror="this.remove()" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #121722;
+      --surface-2: #192131;
+      --ink: #f1f5f9;
+      --muted: #9aa7bc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(239, 68, 68, 0.12), transparent 60%),
+        radial-gradient(900px 420px at 88% -6%, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 12, 18, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .nav-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .nav-link, .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-link.active { border-color: var(--border-strong); background: var(--surface-2); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #051018;
+      border: 0;
+      font-weight: 800;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+    label { display: grid; gap: 6px; font-size: 0.84rem; color: var(--muted); }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .status-msg { font-size: 0.86rem; color: var(--accent-2); min-height: 20px; }
+
+    .item-list { display: grid; gap: 10px; }
+
+    .item-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-meta { color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../index.html">GOMUTION STUDIO</a>
+    <nav class="nav-row" aria-label="Studio navigation">
+      <a class="nav-link" href="./feed-stream.html"><i data-lucide="home"></i><span>Feed</span></a>
+      <a class="nav-link active" href="./studio.html"><i data-lucide="plus-circle"></i><span>Studio</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h1 style="margin:0;font-size:1.25rem;">Publish Stream or Build Post</h1>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;">
+        Saves locally in the browser catalog and attempts <code>/api/streams</code> if wired to your Cloudflare Pages Function.
+      </p>
+
+      <form id="studioForm" style="display:grid;gap:12px;">
+        <div class="grid-2">
+          <label>
+            Author / Creator
+            <input id="authorInput" type="text" value="Scientist Godfrey" maxlength="60" required />
+          </label>
+          <label>
+            Content Type
+            <select id="typeInput">
+              <option value="video">Video Stream</option>
+              <option value="photo">Photo / Build Log</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Feed Tab
+            <select id="tabInput">
+              <option value="explore">For You (Explore)</option>
+              <option value="photo">Photo</option>
+              <option value="following">Subscriptions</option>
+            </select>
+          </label>
+          <label>
+            Preset Gallery Asset
+            <select id="presetMediaInput">
+              <option value="">Custom URL below</option>
+              <option value="../../assets/Gallery/gomution-logo.jpg">GOMUTION Logo</option>
+              <option value="../../assets/Gallery/gomution-ai-brand-logo.jpg">Gomo AI Brand Logo</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Title
+          <input id="titleInput" type="text" placeholder="e.g., Nomad's Class-AB Rig — Load Test" maxlength="120" required />
+        </label>
+
+        <label>
+          Description
+          <textarea id="bodyInput" placeholder="Notes, measurements, or circuit details..." maxlength="500"></textarea>
+        </label>
+
+        <div class="grid-2">
+          <label>
+            Media URL (MP4 or Image)
+            <input id="mediaInput" type="text" placeholder="../../assets/Gallery/gomution-logo.jpg" />
+          </label>
+          <label>
+            Poster Image URL (optional)
+            <input id="posterInput" type="text" placeholder="../../assets/Gallery/gomution-ai-brand-logo.jpg" />
+          </label>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" type="submit"><i data-lucide="upload"></i><span>Publish Stream</span></button>
+          <a class="btn" href="./feed-stream.html">Open Feed</a>
+        </div>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:1.05rem;">Published Catalog Items</h2>
+        <button class="btn" id="clearLocalBtn" type="button">Clear Local Items</button>
+      </div>
+      <div class="item-list" id="itemList"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createClientStreamSchema } from "./schema.js";
+
+    const store = createClientStreamSchema("gomution_active_user_feed_cache_v7_items");
+    const form = document.getElementById("studioForm");
+    const presetSelect = document.getElementById("presetMediaInput");
+    const mediaInput = document.getElementById("mediaInput");
+    const statusMsg = document.getElementById("statusMsg");
+    const itemList = document.getElementById("itemList");
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderItems() {
+      const items = store.listLocal();
+      if (!items.length) {
+        itemList.innerHTML = `<div class="item-meta">No custom items published yet.</div>`;
+        return;
+      }
+      itemList.innerHTML = items
+        .map(
+          (item) => `
+            <div class="item-card">
+              <div>
+                <strong>${escapeHtml(item.title)}</strong>
+                <div class="item-meta">${escapeHtml(item.author)} · ${escapeHtml(item.type)} · ${escapeHtml(item.tab)}</div>
+              </div>
+              <button class="btn" data-delete-id="${escapeHtml(item.id)}" type="button">Remove</button>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    presetSelect.addEventListener("change", () => {
+      if (presetSelect.value) mediaInput.value = presetSelect.value;
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const result = await store.publishStream({
+        id: `stream-${Date.now()}`,
+        type: document.getElementById("typeInput").value,
+        tab: document.getElementById("tabInput").value,
+        author: document.getElementById("authorInput").value.trim(),
+        title: document.getElementById("titleInput").value.trim(),
+        body: document.getElementById("bodyInput").value.trim(),
+        media: mediaInput.value.trim(),
+        poster: document.getElementById("posterInput").value.trim(),
+        createdAt: Date.now()
+      });
+
+      statusMsg.textContent =
+        result.mode === "remote"
+          ? "Published to API and saved locally."
+          : "Saved to local catalog (queued until /api/streams is active).";
+      form.reset();
+      document.getElementById("authorInput").value = "Scientist Godfrey";
+      renderItems();
+    });
+
+    itemList.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-delete-id]");
+      if (!btn) return;
+      const id = btn.dataset.deleteId;
+      store.saveLocal(store.listLocal().filter((item) => item.id !== id));
+      renderItems();
+    });
+
+    document.getElementById("clearLocalBtn").addEventListener("click", () => {
+      store.saveLocal([]);
+      renderItems();
+      statusMsg.textContent = "Local catalog cleared.";
+    });
+
+    renderItems();
+    if (window.lucide?.createIcons) window.lucide.createIcons();
+  </script>
+</body>
+</html>
