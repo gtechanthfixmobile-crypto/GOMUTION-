@@ -1,1 +1,2013 @@
-isi
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="google-site-verification" content="aZcsdsEKt0NaI8uNNSChwqIJbSH2u1Ydu2UfIjm11dU" />
+  <meta name="google-adsense-account" content="ca-pub-9450131873133006">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://*.pages.dev https://*.google.com data: blob:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <title>GOMUTION — Where Builders &amp; Innovators Grow Together</title>
+  <meta
+    name="description"
+    content="GOMUTION is a welcoming creative home where builders, makers, and creators share original projects, connect with peers, and showcase real work."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GOMUTION" />
+  <meta property="og:title" content="GOMUTION — Where Builders &amp; Innovators Grow Together" />
+  <meta
+    property="og:description"
+    content="Discover original projects, creator spotlights, and a welcoming space built for everyday makers."
+  />
+  <meta property="og:url" content="https://gomution.pages.dev/" />
+  <meta property="og:image" content="https://gomution.pages.dev/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
+  <link rel="icon" type="image/png" href="/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
+  <link rel="stylesheet" href="/users_page_assets/All_css/global.css" onerror="this.remove()" />
+  <script src="/users_page_assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
+
+  <style>
+    :root {
+      /* GOMUTION Red, Blue & Black Brand Palette */
+      --idx-bg: #05070e;
+      --idx-surface: #0b101d;
+      --idx-surface-2: #121a2e;
+      --idx-border: rgba(59, 130, 246, 0.22);
+      --idx-border-red: rgba(239, 68, 68, 0.36);
+      --idx-border-glow: rgba(59, 130, 246, 0.55);
+      --idx-text: #f4f7fb;
+      --idx-secondary: #cbd5e1;
+      --idx-muted: #8b9bb4;
+      --idx-blue: #2563eb;
+      --idx-blue-bright: #3b82f6;
+      --idx-red: #ef4444;
+      --idx-red-bright: #f43f5e;
+      --idx-amber: #f59e0b;
+      --idx-gradient: linear-gradient(120deg, #ef4444 0%, #7c3aed 48%, #2563eb 100%);
+      --idx-gradient-btn: linear-gradient(115deg, #ef4444 0%, #2563eb 100%);
+      --idx-radius: 14px;
+      --idx-shadow: 0 16px 38px rgba(0, 0, 0, 0.58);
+    }
+
+    html[data-theme="midnight"] {
+      --idx-bg: #090d1a;
+      --idx-surface: #11182c;
+      --idx-surface-2: #1a2440;
+      --idx-border: rgba(96, 165, 250, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--idx-bg);
+      color: var(--idx-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.75;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      transition: background-color 0.35s ease;
+    }
+
+    .fancy-display {
+      font-family: "Georgia", "Times New Roman", "Palatino Linotype", serif;
+      font-style: italic;
+      letter-spacing: -0.015em;
+      background: linear-gradient(95deg, #ff5f6d, #60a5fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .fancy-accent {
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-style: italic;
+      color: #ff6b7a;
+      font-weight: 700;
+    }
+
+    /* Keyframe Animations */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes auraDrift {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.75; }
+      50% { transform: scale(1.06) translate(12px, -10px); opacity: 1; }
+      100% { transform: scale(1) translate(0, 0); opacity: 0.75; }
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Background Stage */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      filter: saturate(1.18) contrast(1.08) brightness(0.7);
+      transform: scale(1.02);
+      transition: transform 0.35s ease-out;
+    }
+
+    #ambientParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.6;
+    }
+
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(239, 68, 68, 0.16), transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(37, 99, 235, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.08), transparent 45%),
+        linear-gradient(180deg, rgba(5, 7, 14, 0.72) 0%, rgba(5, 7, 14, 0.88) 65%, var(--idx-bg) 100%);
+      animation: auraDrift 16s ease-in-out infinite;
+    }
+
+    /* Header & Scroll Progress Bar */
+    .idx-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 7, 14, 0.86);
+      border-bottom: 1px solid var(--idx-border);
+    }
+
+    .scroll-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: var(--idx-gradient-btn);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.65);
+      transition: width 0.08s linear;
+      z-index: 42;
+    }
+
+    .idx-header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .idx-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--idx-text);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: 1.05rem;
+    }
+
+    .idx-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
+      animation: floatSoft 4.5s ease-in-out infinite;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-toggle-btn {
+      background: rgba(11, 16, 29, 0.85);
+      color: var(--idx-secondary);
+      border: 1px solid var(--idx-border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--idx-red);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .signup-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: var(--idx-gradient-btn);
+      background-size: 180% 180%;
+      animation: gradientShift 5s ease infinite;
+      color: #ffffff;
+      font-weight: 850;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.32), 0 0 18px rgba(37, 99, 235, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .signup-cta:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.45), 0 0 24px rgba(59, 130, 246, 0.42);
+    }
+
+    .signup-cta.md {
+      padding: 13px 28px;
+      font-size: 0.96rem;
+    }
+
+    .global-notice-bar {
+      display: none;
+      background: rgba(37, 99, 235, 0.18);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.45);
+      color: #bfdbfe;
+      padding: 8px 20px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .global-notice-bar.visible { display: block; }
+
+    .maintenance-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      border-radius: var(--idx-radius);
+      padding: 14px 18px;
+      color: #fecaca;
+      font-size: 0.9rem;
+    }
+
+    .maintenance-banner.visible { display: block; }
+
+    /* Main Container */
+    .idx-main {
+      position: relative;
+      z-index: 5;
+      flex: 1 0 auto;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+    }
+
+    /* Hero */
+    .open-hero {
+      padding: 20px 0 38px;
+      border-bottom: 1px solid var(--idx-border);
+      position: relative;
+    }
+
+    .eyebrow-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 750;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--idx-red);
+      animation: pulseRing 2s infinite;
+    }
+
+    .open-hero h1 {
+      font-size: clamp(1.95rem, 4.4vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+      max-width: 24ch;
+      color: var(--idx-text);
+    }
+
+    .hero-copy {
+      max-width: 70ch;
+      font-size: 1rem;
+      color: var(--idx-secondary);
+      margin-bottom: 24px;
+    }
+
+    .hero-copy p + p { margin-top: 12px; }
+
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .session-status-line {
+      font-size: 0.84rem;
+      color: var(--idx-muted);
+    }
+
+    .session-status-line strong { color: #60a5fa; }
+
+    /* Trust Row */
+    .open-trust-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding: 10px 0;
+    }
+
+    .trust-item {
+      border-left: 3px solid var(--idx-blue-bright);
+      padding: 10px 14px 10px 18px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), transparent);
+      border-radius: 0 12px 12px 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .trust-item:nth-child(2) {
+      border-left-color: var(--idx-red);
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.08), transparent);
+    }
+
+    .trust-item:hover {
+      transform: translateX(4px);
+    }
+
+    .trust-num {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: #60a5fa;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .trust-item:nth-child(2) .trust-num { color: #f87171; }
+
+    .trust-label {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--idx-text);
+      margin-bottom: 6px;
+    }
+
+    .trust-text {
+      font-size: 0.88rem;
+      color: var(--idx-secondary);
+    }
+
+    /* Section Headers */
+    .open-section-head {
+      margin-bottom: 20px;
+      max-width: 74ch;
+    }
+
+    .open-section-head h2 {
+      font-size: clamp(1.38rem, 2.9vw, 1.9rem);
+      font-weight: 850;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--idx-text);
+    }
+
+    .open-section-head p {
+      font-size: 0.96rem;
+      color: var(--idx-secondary);
+    }
+
+    .open-section-head p + p { margin-top: 10px; }
+
+    /* New Feature #2: Spotlight Search & Filter Controls */
+    .spotlight-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .spotlight-search {
+      flex: 1 1 220px;
+      max-width: 340px;
+      background: var(--idx-surface);
+      border: 1px solid var(--idx-border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--idx-text);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .spotlight-search:focus {
+      border-color: var(--idx-red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      background: var(--idx-surface);
+      color: var(--idx-secondary);
+      border: 1px solid var(--idx-border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--idx-blue-bright);
+      color: #fff;
+    }
+
+    .filter-pill.active {
+      background: var(--idx-gradient-btn);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .spotlight-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--idx-muted);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #60a5fa;
+      font-weight: 750;
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .spotlight-card {
+      background: rgba(11, 16, 29, 0.88);
+      border: 1px solid var(--idx-border);
+      border-radius: var(--idx-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--idx-shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--idx-red);
+      box-shadow: 0 20px 44px rgba(239, 68, 68, 0.18), 0 0 0 1px rgba(59, 130, 246, 0.25);
+    }
+
+    .spotlight-media {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #0b101d, #1a0d16);
+      display: block;
+    }
+
+    .spotlight-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .premium-pill {
+      align-self: flex-start;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .spotlight-body h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--idx-text);
+      line-height: 1.3;
+    }
+
+    .spotlight-creator {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .spotlight-body p {
+      font-size: 0.84rem;
+      color: var(--idx-muted);
+      flex: 1;
+    }
+
+    .spotlight-link {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: #f87171;
+      text-decoration: none;
+      transition: gap 0.18s ease, color 0.18s ease;
+    }
+
+    .spotlight-link:hover {
+      gap: 9px;
+      color: #60a5fa;
+    }
+
+    .spotlight-empty {
+      padding: 24px;
+      border-radius: var(--idx-radius);
+      border: 1px dashed var(--idx-border);
+      background: rgba(11, 16, 29, 0.6);
+      color: var(--idx-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Deep Story */
+    .deep-story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .deep-story-item {
+      padding: 8px 0 8px 20px;
+      border-left: 3px solid var(--idx-blue-bright);
+      transition: border-color 0.2s ease;
+    }
+
+    .deep-story-item:nth-child(even) {
+      border-left-color: var(--idx-red);
+    }
+
+    .deep-story-item h3 {
+      font-size: 1.12rem;
+      font-weight: 850;
+      color: var(--idx-text);
+      margin-bottom: 8px;
+    }
+
+    .deep-story-item p {
+      font-size: 0.95rem;
+      color: var(--idx-secondary);
+      max-width: 75ch;
+    }
+
+    .deep-story-item p + p { margin-top: 10px; }
+
+    /* Journey Stage */
+    .journey-stage-area {
+      position: relative;
+      padding: 28px 0 12px;
+      border-top: 1px solid var(--idx-border);
+    }
+
+    .journey-ambient-glow {
+      position: absolute;
+      inset: -12px -18px;
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.55s ease;
+      background: radial-gradient(circle at 18% 35%, rgba(239, 68, 68, 0.16), transparent 62%);
+    }
+
+    .journey-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 0.95fr 1.35fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .journey-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    .journey-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .journey-step-node {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      border-left: 2px solid rgba(148, 163, 184, 0.2);
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+    }
+
+    .journey-step-node:hover {
+      background: rgba(59, 130, 246, 0.08);
+      transform: translateX(4px);
+    }
+
+    .journey-step-node.active {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.15), rgba(37, 99, 235, 0.08));
+      border-left: 3px solid var(--idx-red);
+    }
+
+    .step-marker {
+      flex-shrink: 0;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--idx-surface);
+      color: var(--idx-muted);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      margin-top: 2px;
+      transition: all 0.22s ease;
+    }
+
+    .journey-step-node.active .step-marker {
+      background: var(--idx-gradient-btn);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+    }
+
+    .step-node-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .step-node-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--idx-muted);
+    }
+
+    .journey-step-node.active .step-node-kicker { color: #60a5fa; }
+
+    .step-node-label {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--idx-secondary);
+    }
+
+    .journey-step-node.active .step-node-label { color: #fff; }
+    .step-node-hint { font-size: 0.81rem; color: var(--idx-muted); }
+
+    .journey-narrative-pane {
+      padding: 6px 0 6px 22px;
+      border-left: 1px solid var(--idx-border);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .journey-narrative-pane.switching {
+      opacity: 0.2;
+      transform: translateY(6px);
+    }
+
+    .narrative-phase-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f87171;
+      margin-bottom: 8px;
+    }
+
+    .journey-narrative-pane h3 {
+      font-size: clamp(1.25rem, 2.4vw, 1.58rem);
+      font-weight: 850;
+      line-height: 1.28;
+      color: var(--idx-text);
+      margin-bottom: 14px;
+    }
+
+    .narrative-prose p {
+      font-size: 0.95rem;
+      color: var(--idx-secondary);
+      margin-bottom: 12px;
+      max-width: 66ch;
+    }
+
+    .narrative-highlights {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--idx-border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight-point strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #60a5fa;
+      margin-bottom: 2px;
+    }
+
+    .highlight-point span {
+      font-size: 0.83rem;
+      color: var(--idx-muted);
+      line-height: 1.5;
+      display: block;
+    }
+
+    .narrative-advance-link {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #f87171;
+      cursor: pointer;
+      transition: color 0.18s ease, gap 0.18s ease;
+    }
+
+    .narrative-advance-link:hover {
+      color: #60a5fa;
+      gap: 11px;
+    }
+
+    /* Welcome Stage */
+    .ending-welcome-stage {
+      padding: 46px 0 32px;
+      border-top: 1px solid var(--idx-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .welcome-motion-frame {
+      width: min(94vw, 760px);
+      min-height: 360px;
+      padding: 34px 36px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.14), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.16), transparent 55%),
+        rgba(11, 16, 29, 0.65);
+      border: 1px solid var(--idx-border);
+      box-shadow: var(--idx-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .welcome-motion-frame.anim-fade-out { opacity: 0; transform: translateX(0); }
+    .welcome-motion-frame.anim-slide-out { opacity: 0; transform: translateX(-68px); }
+    .welcome-motion-frame.anim-slide-in-prep { transition: none; opacity: 0; transform: translateX(68px); }
+
+    .welcome-kicker {
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 10px;
+    }
+
+    .welcome-motion-frame h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.78rem);
+      font-weight: 900;
+      line-height: 1.24;
+      color: var(--idx-text);
+      margin-bottom: 14px;
+      max-width: 34ch;
+    }
+
+    .welcome-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 64ch;
+    }
+
+    .welcome-paragraphs p {
+      font-size: 0.97rem;
+      line-height: 1.76;
+      color: var(--idx-secondary);
+    }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 600px);
+      z-index: 60;
+      background: rgba(11, 16, 29, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--idx-border-glow);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cookie-banner.visible { display: flex; }
+    .cookie-banner h3 { font-size: 0.98rem; font-weight: 850; color: var(--idx-text); }
+    .cookie-banner p { font-size: 0.86rem; color: var(--idx-secondary); }
+    .cookie-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--idx-muted);
+      border: 1px solid var(--idx-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { color: #fff; border-color: var(--idx-blue-bright); }
+
+    .btn-accept {
+      background: var(--idx-gradient-btn);
+      color: #ffffff;
+      border: none;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    /* New Feature #4: Floating Back-to-Top Button */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--idx-border-glow);
+      background: var(--idx-surface);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--idx-gradient-btn);
+      border-color: transparent;
+    }
+
+    /* Toast Notification for Share Action */
+    .idx-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--idx-surface-2);
+      border: 1px solid var(--idx-blue-bright);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .idx-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .idx-footer {
+      position: relative;
+      z-index: 5;
+      flex-shrink: 0;
+      background: rgba(3, 5, 10, 0.96);
+      border-top: 1px solid var(--idx-border);
+      color: var(--idx-muted);
+      padding: 20px;
+      margin-top: auto;
+    }
+
+    .idx-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--idx-muted);
+      font-size: 0.84rem;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: #f87171;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .idx-main { padding: 24px 16px 68px; gap: 36px; }
+      .journey-narrative-pane { padding-left: 14px; }
+      .ending-welcome-stage { padding: 38px 0 26px; }
+      .welcome-motion-frame { min-height: 400px; padding: 24px 18px; }
+      .theme-toggle-btn { padding: 6px 10px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage" id="bgStage">
+    <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="metadata"></video>
+    <canvas id="ambientParticles"></canvas>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <header class="idx-header">
+    <div class="idx-header-inner">
+      <a class="idx-brand" href="/index.html" aria-label="GOMUTION Home">
+        <img src="/uploaded_asset/gallery/IMG_20261213_005206_467.png" alt="GOMUTION Logo" onerror="this.remove()" />
+        <span>GOMUTION</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle contrast theme">Contrast</button>
+        <a class="signup-cta" href="/users_page_assets/All_html/auth.html?mode=register" id="headerSignUpCta">Sign Up</a>
+      </div>
+    </div>
+    <div class="global-notice-bar" id="globalNoticeBar" role="status" aria-live="polite"></div>
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </header>
+
+  <main class="idx-main">
+    <div class="maintenance-banner" id="maintenanceBanner" role="alert">
+      <strong>Maintenance Notice:</strong> Maintenance mode is currently enabled for this page. Core viewing remains available while updates are applied.
+    </div>
+
+    <section class="open-hero reveal-on-scroll revealed" aria-labelledby="heroHeading">
+      <div class="eyebrow-line">
+        <span class="pulse-dot"></span>
+        <span>Built for creators, makers &amp; everyday problem solvers</span>
+      </div>
+
+      <h1 id="heroHeading">
+        Where Original Ideas &amp; <span class="fancy-display">Everyday Builders</span> Come Together
+      </h1>
+
+      <div class="hero-copy" id="dynamicHeroCopy">
+        <p>
+          Welcome to GOMUTION — a welcoming, purposeful home built for people who love creating real
+          things, solving practical problems, and sharing honest work with others. Whether you spend
+          your time testing circuits, building custom gadgets, writing software, or crafting useful
+          digital tools, this space was shaped so your effort is seen and respected.
+        </p>
+        <p>
+          Too often, hardworking creators pour months of thought and sweat into a project only to see
+          it buried under noise or copied without credit. Here, every creation is tied to the person
+          who built it, giving you a clear place to grow, learn from peers, and build lasting momentum.
+        </p>
+      </div>
+
+      <div class="hero-bar">
+        <a class="signup-cta md" href="/users_page_assets/All_html/auth.html?mode=register" id="heroSignUpCta">Create Your Free Account</a>
+        <span class="session-status-line" id="sessionHandshakeStatus">
+          Membership: <strong>Open for new creators</strong>
+        </span>
+      </div>
+    </section>
+
+    <section class="open-trust-row reveal-on-scroll" aria-label="Community highlights">
+      <div class="trust-item">
+        <div class="trust-num">Welcoming Space</div>
+        <div class="trust-label">Made for Real Makers</div>
+        <p class="trust-text">
+          A clear, calm place to share hands-on projects, explore ideas from fellow builders, and
+          connect with people who value honest effort.
+        </p>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-num fancy-accent">True Credit</div>
+        <div class="trust-label">Authorship Protected</div>
+        <p class="trust-text">
+          Your work stays connected to your name from the moment you share it, helping protect your
+          original ideas and effort.
+        </p>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-num">Real Craft</div>
+        <div class="trust-label">Practical &amp; Inspiring</div>
+        <p class="trust-text">
+          Every part of GOMUTION highlights real progress, clear demonstrations, and useful ideas
+          you can learn from and apply.
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal-on-scroll" aria-labelledby="spotlightHeading">
+      <div class="open-section-head">
+        <h2 id="spotlightHeading">
+          Featured <span class="fancy-display">Creator Spotlights</span>
+        </h2>
+        <p id="dynamicSpotlightIntro">
+          Discover active builds, live showcases, and featured creations shared across GOMUTION in real time.
+        </p>
+      </div>
+
+      <div class="spotlight-controls">
+        <input type="search" id="spotlightSearch" class="spotlight-search" placeholder="Search spotlights or @creators..." aria-label="Search creator spotlights" />
+        <div class="filter-pills" id="spotlightFilters" role="group" aria-label="Filter spotlights">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="live">Live Build</button>
+          <button type="button" class="filter-pill" data-filter="featured">Featured</button>
+          <button type="button" class="filter-pill" data-filter="hardware">Hardware</button>
+          <button type="button" class="filter-pill" data-filter="software">Software</button>
+        </div>
+      </div>
+
+      <div class="spotlight-toolbar">
+        <span class="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="spotlightLiveStatus">Live Feed Active</span>
+        </span>
+        <span id="spotlightLastSync">Syncing...</span>
+      </div>
+
+      <div class="spotlight-grid" id="spotlightGrid">
+        <div class="spotlight-empty">Loading creator spotlights...</div>
+      </div>
+    </section>
+
+    <section class="reveal-on-scroll" aria-labelledby="purposeHeading">
+      <div class="open-section-head">
+        <h2 id="purposeHeading">
+          Why We Built This, <span class="fancy-display">What We Do</span> &amp; Why It Matters
+        </h2>
+        <p id="dynamicPurposeIntro">
+          We built GOMUTION because talented people deserve a dependable place where real skill,
+          patience, and creativity count. Our goal is to give you a clear, encouraging space where
+          you can start small, improve steadily, and share what you make with confidence.
+        </p>
+      </div>
+
+      <div class="deep-story-list">
+        <div class="deep-story-item">
+          <h3>Our Goal: Giving Genuine Creators a Fair Stage</h3>
+          <p>
+            Many people start with practical ideas—a custom device built from parts at hand, a
+            helpful tool made late at night, or a clever fix for an everyday task—without a clear
+            place to show it. Our goal is to give those projects a clean stage where people who care
+            about quality can discover them.
+          </p>
+          <p>
+            As you explore and grow on GOMUTION, every step helps you turn early ideas into complete,
+            shareable work you can be proud of.
+          </p>
+        </div>
+
+        <div class="deep-story-item">
+          <h3>Our Advantage: Credit That Belongs to the Builder</h3>
+          <p>
+            When you share a build or creation here, it stays linked to your identity so visitors can
+            see where the work came from and who put in the time to bring it together.
+          </p>
+          <p>
+            Instead of rewarding rushed copycats, GOMUTION highlights thoughtful, original work that
+            helps both the creator and anyone learning from the project.
+          </p>
+        </div>
+
+        <div class="deep-story-item">
+          <h3>What You Can Do Here: Watch, Learn, Connect &amp; Showcase</h3>
+          <p>
+            GOMUTION brings project showcases, community connection, and creator visibility together in
+            one place. Once you create your account, you can explore builds, exchange helpful notes
+            with peers, and grow alongside other makers.
+          </p>
+          <p>
+            When you are ready to promote your own creations, products, or builds, featured spotlights
+            help your work stand out directly in front of visitors.
+          </p>
+        </div>
+
+        <div class="deep-story-item">
+          <h3>Why We Keep This Space Growing</h3>
+          <p>
+            Keeping a creative platform helpful and welcoming takes steady care and regular updates.
+            We maintain GOMUTION so builders have a clear, organized place to test ideas, encourage
+            one another, and share work that matters.
+          </p>
+          <p>
+            Take your time exploring the journey below, and join in whenever you are ready to start.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-stage-area reveal-on-scroll" id="journeyStageArea" aria-labelledby="journeyHeading">
+      <div class="journey-ambient-glow" id="journeyAmbientGlow"></div>
+
+      <div class="open-section-head">
+        <h2 id="journeyHeading">
+          Explore How <span class="fancy-display">Your Journey</span> Unfolds
+        </h2>
+        <p>
+          Tap any step below to see how a new visitor joins GOMUTION, shares original work,
+          connects with fellow creators, and highlights standout projects.
+        </p>
+      </div>
+
+      <div class="journey-layout">
+        <div class="journey-rail" role="tablist" aria-label="Member journey stages">
+          <div class="journey-step-node active" role="tab" tabindex="0" aria-selected="true" data-stage="join">
+            <span class="step-marker">01</span>
+            <div class="step-node-meta">
+              <span class="step-node-kicker">Getting Started</span>
+              <span class="step-node-label">Claim Your Builder Identity</span>
+              <span class="step-node-hint">Set up your profile &amp; personal handle</span>
+            </div>
+          </div>
+
+          <div class="journey-step-node" role="tab" tabindex="0" aria-selected="false" data-stage="share">
+            <span class="step-marker">02</span>
+            <div class="step-node-meta">
+              <span class="step-node-kicker">Publishing Craft</span>
+              <span class="step-node-label">Share Projects With Full Credit</span>
+              <span class="step-node-hint">Document builds, demos &amp; progress</span>
+            </div>
+          </div>
+
+          <div class="journey-step-node" role="tab" tabindex="0" aria-selected="false" data-stage="connect">
+            <span class="step-marker">03</span>
+            <div class="step-node-meta">
+              <span class="step-node-kicker">Active Community</span>
+              <span class="step-node-label">Learn &amp; Collaborate With Peers</span>
+              <span class="step-node-hint">Direct discussions &amp; honest feedback</span>
+            </div>
+          </div>
+
+          <div class="journey-step-node" role="tab" tabindex="0" aria-selected="false" data-stage="promote">
+            <span class="step-marker">04</span>
+            <div class="step-node-meta">
+              <span class="step-node-kicker">Growth &amp; Reach</span>
+              <span class="step-node-label">Feature Products on the Front Page</span>
+              <span class="step-node-hint">Spotlight your best work to visitors</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="journey-narrative-pane" id="journeyNarrativePane" aria-live="polite">
+          <span class="narrative-phase-tag" id="stageKicker">STAGE 01 &bull; GETTING STARTED</span>
+          <h3 id="stageTitle">Claim Your Personal Builder Identity</h3>
+          <div class="narrative-prose" id="stageProse">
+            <p>
+              Every meaningful journey on GOMUTION begins with creating your personal creator account.
+              Signing up gives you a recognized space of your own—complete with your chosen handle,
+              profile identity, and a record of what you build.
+            </p>
+            <p>
+              Getting started is simple and welcoming. Right away, your profile is ready to carry your
+              work across the platform so people know who you are and what you make.
+            </p>
+          </div>
+
+          <div class="narrative-highlights" id="stageHighlights">
+            <div class="highlight-point">
+              <strong>Your Permanent Handle</strong>
+              <span>A clear name tied to every project and conversation you start.</span>
+            </div>
+            <div class="highlight-point">
+              <strong>Smooth Continuity</strong>
+              <span>Move easily between exploring builds, chatting with peers, and managing your work.</span>
+            </div>
+          </div>
+
+          <div class="narrative-advance-link" id="nextStageTrigger" role="button" tabindex="0">
+            Continue to Stage 02: Share Projects With Full Credit &rarr;
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ending-welcome-stage reveal-on-scroll" id="endingWelcomeStage" aria-live="polite">
+      <div class="welcome-motion-frame" id="welcomeMotionFrame">
+        <span class="welcome-kicker" id="welcomeKicker">WELCOME TO GOMUTION</span>
+        <h2 id="welcomeTitle">You Belong Where Real Ideas Are Welcomed</h2>
+        <div class="welcome-paragraphs" id="welcomeParagraphs">
+          <p>
+            Whether you are stepping onto GOMUTION for the very first time or returning with a fresh
+            spark of curiosity, you have found a space made for people who love creating something
+            meaningful. Take your time looking around, seeing what others are making, and imagining
+            what you can bring to life next.
+          </p>
+          <p>
+            Every builder brings a different perspective, a different pace, and a different story.
+            Here, your ideas are met with encouragement rather than rush or noise.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cookie-banner" id="cookieConsentBanner" role="dialog" aria-labelledby="cookieTitle">
+    <h3 id="cookieTitle">Allow Cookies &amp; Storage for Your Session</h3>
+    <p>
+      You have scrolled past halfway down GOMUTION. Accepting cookies and storage lets us remember
+      your preferences and keep your experience smooth across pages.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="btn-ghost" id="declineCookiesBtn">Not Now</button>
+      <button type="button" class="btn-accept" id="acceptCookiesBtn">Accept Cookies</button>
+    </div>
+  </aside>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">&uarr;</button>
+  <div class="idx-toast" id="idxToast" role="status" aria-live="polite"></div>
+
+  <footer class="idx-footer">
+    <div class="idx-footer-inner">
+      <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
+      <div class="footer-links">
+        <button type="button" id="sharePlatformBtn">Share GOMUTION</button>
+        <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html" id="footerTermsLink">Terms &amp; Conditions</a>
+        <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html#feedbackHeading" id="footerFeedbackLink">Feedback</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DEFAULT_IMAGE = "/uploaded_asset/gallery/IMG_20261213_005206_467.png";
+      const AUTH_REGISTER_URL = "/users_page_assets/All_html/auth.html?mode=register";
+      const STREAM_PAGE_URL = "/users_page_assets/All_html/stream.html";
+      const C = window.GomutionCore;
+      const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
+      const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
+      const LOCAL_SPOTLIGHTS_KEY = "gomution_live_spotlights_v1";
+      const CHANNEL_NAME = "gomution_dev_sync_v1";
+      const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      let allSpotlights = [];
+      let activeSpotlightFilter = "all";
+
+      function showToast(msg) {
+        const toast = document.getElementById("idxToast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("visible");
+        window.clearTimeout(toast._t);
+        toast._t = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+      }
+
+      // 1. Dynamic Year & Brand Assets
+      const yearEl = document.getElementById("idxYear");
+      if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      if (C && typeof C.ensureBrandAssets === "function") {
+        try { C.ensureBrandAssets(); } catch (_e) {}
+      }
+
+      // New Feature #3: Theme Contrast Toggle
+      const themeBtn = document.getElementById("themeToggleBtn");
+      try {
+        const savedTheme = window.localStorage.getItem("gomution_idx_theme");
+        if (savedTheme === "midnight") {
+          document.documentElement.setAttribute("data-theme", "midnight");
+        }
+      } catch (_e) {}
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const isMid = document.documentElement.getAttribute("data-theme") === "midnight";
+          const next = isMid ? "dark" : "midnight";
+          document.documentElement.setAttribute("data-theme", next);
+          try { window.localStorage.setItem("gomution_idx_theme", next); } catch (_e) {}
+          showToast(next === "midnight" ? "Midnight Slate contrast on" : "Deep Black theme on");
+        });
+      }
+
+      // New Feature #1 & #4: Scroll Progress Bar + Back to Top
+      const progressBar = document.getElementById("scrollProgressBar");
+      const backToTopBtn = document.getElementById("backToTopBtn");
+      function updateScrollUI() {
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        if (progressBar) progressBar.style.width = `${Math.min(100, (y / max) * 100)}%`;
+        if (backToTopBtn) backToTopBtn.classList.toggle("visible", y > 400);
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      }
+
+      // Scroll-Reveal Animation Observer
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal-on-scroll").forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.add("revealed"));
+      }
+
+      // New Feature #5: Native Share / Copy Link Button
+      const shareBtn = document.getElementById("sharePlatformBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const shareData = {
+            title: "GOMUTION",
+            text: "Check out GOMUTION — where builders & innovators grow together.",
+            url: "https://gomution.pages.dev/"
+          };
+          if (navigator.share) {
+            try { await navigator.share(shareData); return; } catch (_e) {}
+          }
+          try {
+            await navigator.clipboard.writeText(shareData.url);
+            showToast("Link copied to clipboard!");
+          } catch (_e) {
+            showToast("https://gomution.pages.dev/");
+          }
+        });
+      }
+
+      async function readRtdb(path) {
+        const clean = String(path || "").replace(/^\/+/, "").replace(/\.json$/i, "");
+        if (C && typeof C.rtdb === "function") {
+          try {
+            const val = await C.rtdb(clean, "GET");
+            if (val !== undefined && val !== null) return val;
+          } catch (_err) {}
+        }
+        try {
+          const base = (C && C.rtdbUrl ? String(C.rtdbUrl) : FALLBACK_RTDB_URL).replace(/\/+$/, "");
+          const res = await fetch(`${base}/${clean}.json`, { cache: "no-store" });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function isSafeUrl(url) {
+        const s = String(url || "").trim();
+        return /^(https?:\/\/|\.\.?\/|\/|data:image\/|data:video\/|blob:)/i.test(s);
+      }
+
+      function resolveAppPageUrl(rawUrl, fallbackUrl) {
+        const val = String(rawUrl || "").trim();
+        if (!val) return fallbackUrl;
+        if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) return isSafeUrl(val) ? val : fallbackUrl;
+        const stripped = val.replace(/^\.?\//, "");
+        if (["index.html", "gomoai.html"].includes(stripped.split("?")[0])) return `/${stripped}`;
+        if (["auth.html", "chat.html", "settings.html", "stream.html"].includes(stripped.split("?")[0])) {
+          return `/users_page_assets/All_html/${stripped}`;
+        }
+        return isSafeUrl(val) ? val : fallbackUrl;
+      }
+
+      function applyPageControls(controls) {
+        if (!controls || typeof controls !== "object") return;
+        const noticeBar = document.getElementById("globalNoticeBar");
+        const maintBanner = document.getElementById("maintenanceBanner");
+        const headerCta = document.getElementById("headerSignUpCta");
+        const heroCta = document.getElementById("heroSignUpCta");
+        const applies = !controls.targetHtml || controls.targetHtml === "all" || controls.targetHtml === "index.html";
+        const msg = controls.bannerEnabled === false ? "" : String(controls.announcementBanner || controls.bannerText || "").trim();
+        if (noticeBar) {
+          noticeBar.textContent = applies && msg ? msg : "";
+          noticeBar.classList.toggle("visible", Boolean(applies && msg));
+        }
+        if (maintBanner) maintBanner.classList.toggle("visible", Boolean(applies && controls.maintenanceMode));
+        const open = controls.allowNewSignups !== false && controls.registrationOpen !== false;
+        [headerCta, heroCta].forEach((btn) => {
+          if (!btn) return;
+          btn.setAttribute("href", AUTH_REGISTER_URL);
+          btn.style.opacity = open ? "" : "0.6";
+          if (!open) btn.setAttribute("aria-disabled", "true");
+          else btn.removeAttribute("aria-disabled");
+        });
+      }
+
+      async function hydrateDeveloperPageControls() {
+        try {
+          const cached = window.localStorage?.getItem(LOCAL_CONTROLS_KEY);
+          if (cached) applyPageControls(JSON.parse(cached));
+        } catch (_e) {}
+        const [pageControls, siteControls] = await Promise.all([
+          readRtdb("gomution/pageControls"),
+          readRtdb("gomution/siteControls")
+        ]);
+        const merged = Object.assign({}, siteControls || {}, pageControls || {});
+        if (Object.keys(merged).length > 0) {
+          applyPageControls(merged);
+          try { window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(merged)); } catch (_e) {}
+        }
+      }
+
+      const COPY_VARIANTS = [
+        {
+          heroHtml: `
+            <p>Welcome to GOMUTION — a welcoming, purposeful home built for people who love creating real things, solving practical problems, and sharing honest work with others. Whether you spend your time testing circuits, building custom gadgets, writing software, or crafting useful digital tools, this space was shaped so your effort is seen and respected.</p>
+            <p>Too often, hardworking creators pour months of thought and sweat into a project only to see it buried under noise or copied without credit. Here, every creation is tied to the person who built it, giving you a clear place to grow, learn from peers, and build lasting momentum.</p>
+          `,
+          spotlightIntro: "Explore active builds, live showcases, and featured creations shared across GOMUTION right now.",
+          purposeIntro: "We built GOMUTION because talented people deserve a dependable place where real skill, patience, and creativity count. Our aim is to give you a clear, encouraging space where you can start small, improve steadily, and share what you make with confidence."
+        },
+        {
+          heroHtml: `
+            <p>Step into GOMUTION, a space created for builders, makers, and thinkers who care about making things that genuinely help people. From hands-on builds to useful digital tools, this is where honest effort meets an attentive audience.</p>
+            <p>We built this space so original work keeps its rightful name and makers have a steady place to share what they learn, exchange helpful notes, and grow step by step.</p>
+          `,
+          spotlightIntro: "See active creator builds and featured showcases appearing live on GOMUTION.",
+          purposeIntro: "GOMUTION exists to support dedicated creators who want a calm, trustworthy place to share what they build, keep their credit intact, and connect with others."
+        }
+      ];
+
+      function applyDynamicPhrasing() {
+        let idx = 0;
+        try {
+          idx = (Number(window.localStorage.getItem("gomution_intro_variant") || "0") + 1) % COPY_VARIANTS.length;
+          window.localStorage.setItem("gomution_intro_variant", String(idx));
+        } catch (_e) {}
+        const chosen = COPY_VARIANTS[idx];
+        const h = document.getElementById("dynamicHeroCopy");
+        const s = document.getElementById("dynamicSpotlightIntro");
+        const p = document.getElementById("dynamicPurposeIntro");
+        if (h) h.innerHTML = chosen.heroHtml;
+        if (s) s.textContent = chosen.spotlightIntro;
+        if (p) p.textContent = chosen.purposeIntro;
+      }
+
+      let currentBgVideoSrc = "";
+      async function hydrateBackgroundVideo() {
+        const vid = document.getElementById("bgVideo");
+        if (!vid) return;
+        vid.addEventListener("error", () => { vid.style.display = "none"; }, { once: true });
+        let remoteUrl = "";
+        const cfg = await readRtdb("gomution/config/introBackgroundVideo");
+        if (typeof cfg === "string" && isSafeUrl(cfg)) remoteUrl = cfg.trim();
+        else if (cfg && typeof cfg.url === "string" && isSafeUrl(cfg.url)) remoteUrl = cfg.url.trim();
+        const nextSrc = remoteUrl || "/assets/gomution-intro.mp4";
+        if (nextSrc !== currentBgVideoSrc) {
+          currentBgVideoSrc = nextSrc;
+          vid.style.display = "";
+          vid.src = nextSrc;
+          vid.play().catch(() => {});
+        }
+      }
+
+      function normalizeSpotlightEntries(rawSpotlights, rawStreams) {
+        const items = [];
+        if (Array.isArray(rawSpotlights)) rawSpotlights.forEach((e) => e && typeof e === "object" && items.push(e));
+        else if (rawSpotlights && typeof rawSpotlights === "object") Object.values(rawSpotlights).forEach((e) => e && typeof e === "object" && items.push(e));
+        if (rawStreams && typeof rawStreams === "object") {
+          const list = Array.isArray(rawStreams) ? rawStreams : Object.values(rawStreams);
+          list.filter((s) => s && typeof s === "object")
+            .sort((a, b) => Number(b.createdAt || b.ts || 0) - Number(a.createdAt || a.ts || 0))
+            .slice(0, 6)
+            .forEach((stream) => {
+              const handleRaw = String(stream.creator || stream.author || stream.handle || "gomution_member").replace(/^@+/, "");
+              items.push({
+                badge: stream.badge || "Live Build",
+                title: stream.title || stream.name || "Active Creator Build",
+                creator: `@${handleRaw}`,
+                description: stream.description || stream.summary || stream.notes || "Shared live on GOMUTION stream.",
+                imageUrl: stream.thumbnailUrl || stream.imageUrl || stream.coverUrl || DEFAULT_IMAGE,
+                ctaText: "Open in Stream",
+                ctaUrl: STREAM_PAGE_URL
+              });
+            });
+        }
+        return items.slice(0, 6);
+      }
+
+      function renderFilteredSpotlights(sourceLabel = "Live Feed") {
+        const grid = document.getElementById("spotlightGrid");
+        const statusEl = document.getElementById("spotlightLiveStatus");
+        const syncEl = document.getElementById("spotlightLastSync");
+        const query = (document.getElementById("spotlightSearch")?.value || "").trim().toLowerCase();
+        if (!grid) return;
+
+        const filtered = allSpotlights.filter((item) => {
+          const hay = `${item.title || ""} ${item.creator || ""} ${item.description || ""} ${item.badge || ""}`.toLowerCase();
+          const matchFilter = activeSpotlightFilter === "all" || hay.includes(activeSpotlightFilter);
+          const matchQuery = !query || hay.includes(query);
+          return matchFilter && matchQuery;
+        });
+
+        if (statusEl) {
+          statusEl.textContent = allSpotlights.length > 0 ? `${sourceLabel} (${filtered.length}/${allSpotlights.length} shown)` : "Live Feed Connected";
+        }
+        if (syncEl) {
+          syncEl.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="spotlight-empty">No matching spotlight items found. Try clearing your filter or check <strong>stream.html</strong>.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((item) => {
+          const title = escapeHtml(item.title || "Featured Creator Showcase");
+          const rawCreator = String(item.creator || item.handle || "gomution_creator").replace(/^@+/, "");
+          const creator = escapeHtml(`@${rawCreator}`);
+          const desc = escapeHtml(item.description || item.summary || "Project shared by a GOMUTION member.");
+          const badge = escapeHtml(item.badge || "Live Spotlight");
+          const img = escapeHtml(isSafeUrl(item.imageUrl) ? item.imageUrl.trim() : DEFAULT_IMAGE);
+          const ctaText = escapeHtml(item.ctaText || "Explore");
+          const href = escapeHtml(resolveAppPageUrl(item.ctaUrl, STREAM_PAGE_URL));
+          return `
+            <article class="spotlight-card">
+              <img class="spotlight-media" src="${img}" alt="${title}" />
+              <div class="spotlight-body">
+                <span class="premium-pill">${badge}</span>
+                <h3>${title}</h3>
+                <div class="spotlight-creator">By ${creator}</div>
+                <p>${desc}</p>
+                <a class="spotlight-link" href="${href}">${ctaText} &rarr;</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("spotlightSearch")?.addEventListener("input", () => renderFilteredSpotlights("Live Feed"));
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeSpotlightFilter = pill.dataset.filter || "all";
+          renderFilteredSpotlights("Live Feed");
+        });
+      });
+
+      async function hydrateDeveloperSpotlights() {
+        try {
+          const cached = window.localStorage?.getItem(LOCAL_SPOTLIGHTS_KEY);
+          if (cached) {
+            const list = JSON.parse(cached);
+            if (Array.isArray(list) && list.length > 0) {
+              allSpotlights = list;
+              renderFilteredSpotlights("Cached Feed");
+            }
+          }
+        } catch (_e) {}
+        const [rawSpotlights, rawStreams] = await Promise.all([
+          readRtdb("gomution/config/introSpotlights"),
+          readRtdb("gomution/streams")
+        ]);
+        allSpotlights = normalizeSpotlightEntries(rawSpotlights, rawStreams);
+        renderFilteredSpotlights("Live Feed");
+        try { window.localStorage?.setItem(LOCAL_SPOTLIGHTS_KEY, JSON.stringify(allSpotlights)); } catch (_e) {}
+      }
+
+      if (syncChannel) {
+        syncChannel.onmessage = (ev) => {
+          if (ev.data?.type === "PAGE_CONTROLS_UPDATED" && ev.data.controls) {
+            applyPageControls(ev.data.controls);
+            try { window.localStorage?.setItem(LOCAL_CONTROLS_KEY, JSON.stringify(ev.data.controls)); } catch (_e) {}
+          } else if (ev.data?.type === "SPOTLIGHTS_UPDATED") hydrateDeveloperSpotlights();
+          else if (ev.data?.type === "BG_VIDEO_UPDATED") hydrateBackgroundVideo();
+        };
+      }
+
+      window.setInterval(() => {
+        if (!document.hidden) {
+          hydrateDeveloperPageControls();
+          hydrateDeveloperSpotlights();
+          hydrateBackgroundVideo();
+        }
+      }, 20000);
+
+      async function verifySessionHandshake() {
+        const statusEl = document.getElementById("sessionHandshakeStatus");
+        if (!statusEl) return;
+        let session = null;
+        if (C && typeof C.getDeviceSession === "function") {
+          try { session = C.getDeviceSession(); } catch (_e) {}
+        }
+        if (!session) {
+          try {
+            const raw = window.sessionStorage?.getItem("gomution_session");
+            if (raw) session = JSON.parse(raw);
+          } catch (_e) {}
+        }
+        if (!session || !session.handle) {
+          statusEl.innerHTML = 'New Visitor: <strong>Click Sign Up to begin</strong>';
+          return;
+        }
+        const handle = String(session.handle).replace(/^@+/, "").trim().toLowerCase();
+        if (session.sessionToken) {
+          const remoteToken = await readRtdb(`users/${handle}/sessionToken`);
+          if (remoteToken && String(remoteToken) === String(session.sessionToken)) {
+            statusEl.innerHTML = `Welcome back, <strong>@${escapeHtml(handle)}</strong> &bull; Session active`;
+            return;
+          }
+        }
+        statusEl.innerHTML = `Signed in as <strong>@${escapeHtml(handle)}</strong>`;
+      }
+
+      const JOURNEY_STAGES = {
+        join: {
+          kicker: "STAGE 01 • GETTING STARTED",
+          title: "Claim Your Personal Builder Identity",
+          glow: "radial-gradient(circle at 18% 35%, rgba(239, 68, 68, 0.18), transparent 64%)",
+          prose: [
+            "Every meaningful journey on GOMUTION begins with creating your personal creator account. Signing up gives you a recognized space of your own—complete with your chosen handle, profile identity, and a record of what you build.",
+            "Getting started is simple and welcoming. Right away, your profile is ready to carry your work across the platform so people know who you are and what you make."
+          ],
+          highlights: [
+            { title: "Your Permanent Handle", detail: "A clear name tied to every project and conversation you start." },
+            { title: "Smooth Continuity", detail: "Move easily between exploring builds, chatting with peers, and managing your work." }
+          ],
+          nextKey: "share",
+          nextLabel: "Continue to Stage 02: Share Projects With Full Credit"
+        },
+        share: {
+          kicker: "STAGE 02 • PUBLISHING CRAFT",
+          title: "Publish Your Work With Full Credit",
+          glow: "radial-gradient(circle at 45% 28%, rgba(37, 99, 235, 0.2), transparent 64%)",
+          prose: [
+            "Once inside, you can share the projects you have built—whether that is a circuit wired on your bench, a hands-on prototype, or a helpful digital creation. Each post keeps your authorship clear so viewers see who made it.",
+            "Instead of letting original work get lost among copies, GOMUTION helps protect your credit and lets people appreciate the effort behind your build."
+          ],
+          highlights: [
+            { title: "Clear Authorship", detail: "Your creations stay linked to your profile when people watch or share them." },
+            { title: "Honest Project Stories", detail: "Share visuals and practical notes in a clean, easy-to-read view." }
+          ],
+          nextKey: "connect",
+          nextLabel: "Continue to Stage 03: Learn & Collaborate With Peers"
+        },
+        connect: {
+          kicker: "STAGE 03 • ACTIVE COMMUNITY",
+          title: "Exchange Ideas & Grow With Fellow Builders",
+          glow: "radial-gradient(circle at 68% 45%, rgba(239, 68, 68, 0.16), transparent 64%)",
+          prose: [
+            "Growing feels easier when you are around people who understand real problem solving. On GOMUTION, you can follow active creators, ask practical questions about how builds work, and trade helpful feedback.",
+            "Whether you are fixing a tricky design or finishing a new milestone, sharing notes with peers turns everyday effort into steady progress."
+          ],
+          highlights: [
+            { title: "Helpful Peer Exchange", detail: "Compare ideas, ask questions, and learn from other makers." },
+            { title: "Genuine Appreciation", detail: "Useful projects stand out through real interest rather than empty noise." }
+          ],
+          nextKey: "promote",
+          nextLabel: "Continue to Stage 04: Feature Products on the Front Page"
+        },
+        promote: {
+          kicker: "STAGE 04 • GROWTH & REACH",
+          title: "Showcase Standout Work Right on the Front Page",
+          glow: "radial-gradient(circle at 82% 32%, rgba(59, 130, 246, 0.22), transparent 64%)",
+          prose: [
+            "When you are ready to share a finished build, product, or creation with more visitors, featured spotlights help put your work right in front of people arriving on the page.",
+            "That gives independent makers a clear way to be seen without complicated setup."
+          ],
+          highlights: [
+            { title: "Front-Page Visibility", detail: "Featured items appear directly where new visitors can see them." },
+            { title: "Fresh Live Updates", detail: "Showcases stay current as new builds and spotlights are added." }
+          ],
+          nextKey: "join",
+          nextLabel: "Return to Stage 01: Claim Your Personal Builder Identity"
+        }
+      };
+
+      function activateJourneyStage(key) {
+        const data = JOURNEY_STAGES[key];
+        if (!data) return;
+        const pane = document.getElementById("journeyNarrativePane");
+        const glowEl = document.getElementById("journeyAmbientGlow");
+        document.querySelectorAll(".journey-step-node").forEach((node) => {
+          const isMatch = node.dataset.stage === key;
+          node.classList.toggle("active", isMatch);
+          node.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        if (glowEl) glowEl.style.background = data.glow;
+        if (pane) {
+          pane.classList.add("switching");
+          window.setTimeout(() => {
+            document.getElementById("stageKicker").textContent = data.kicker;
+            document.getElementById("stageTitle").textContent = data.title;
+            document.getElementById("stageProse").innerHTML = data.prose.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+            document.getElementById("stageHighlights").innerHTML = data.highlights
+              .map((h) => `<div class="highlight-point"><strong>${escapeHtml(h.title)}</strong><span>${escapeHtml(h.detail)}</span></div>`).join("");
+            const nextBtn = document.getElementById("nextStageTrigger");
+            if (nextBtn) {
+              nextBtn.dataset.nextStage = data.nextKey;
+              nextBtn.innerHTML = `${escapeHtml(data.nextLabel)} &rarr;`;
+            }
+            pane.classList.remove("switching");
+          }, 130);
+        }
+      }
+
+      document.querySelectorAll(".journey-step-node").forEach((node) => {
+        node.addEventListener("click", () => activateJourneyStage(node.dataset.stage));
+        node.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activateJourneyStage(node.dataset.stage); }
+        });
+      });
+
+      const nextStageTrigger = document.getElementById("nextStageTrigger");
+      if (nextStageTrigger) {
+        nextStageTrigger.dataset.nextStage = "share";
+        nextStageTrigger.addEventListener("click", () => activateJourneyStage(nextStageTrigger.dataset.nextStage || "share"));
+      }
+
+      const ENDING_WELCOME_ITEMS = [
+        { kicker: "A WARM WELCOME TO GOMUTION", title: "You Belong Where Real Ideas Are Welcomed", p1: "Whether you are stepping onto GOMUTION for the very first time or returning with a fresh spark of curiosity, you have found a space made for people who love creating something meaningful.", p2: "Every builder brings a different perspective, a different pace, and a different story. Here, your ideas are met with encouragement rather than rush or noise." },
+        { kicker: "ROOM FOR YOUR CURIOSITY", title: "Every Great Project Starts With Wonder", p1: "Some of the best work starts as a simple thought jotted down after a long day or a small experiment tested just to see what happens.", p2: "Steady steps taken day by day are what shape work you can truly stand behind." },
+        { kicker: "HONORING YOUR EFFORT", title: "Your Effort Matters Here, From Day One", p1: "Putting care and time into a project deserves a setting where that dedication is respected and stays tied to your name.", p2: "Whether your work is big or small, practical or creative, it belongs in a supportive environment." },
+        { kicker: "GROWING TOGETHER", title: "Side by Side With Fellow Makers", p1: "Finding people who understand the joy and occasional challenge of making things can change how you look at your next project.", p2: "Step in, connect naturally, and enjoy being part of a welcoming circle of creators." }
+      ];
+
+      function initWelcomeStage() {
+        const frame = document.getElementById("welcomeMotionFrame");
+        const kEl = document.getElementById("welcomeKicker");
+        const tEl = document.getElementById("welcomeTitle");
+        const pEl = document.getElementById("welcomeParagraphs");
+        if (!frame) return;
+        let idx = 0;
+        let count = 0;
+        const render = () => {
+          const item = ENDING_WELCOME_ITEMS[idx];
+          kEl.textContent = item.kicker;
+          tEl.textContent = item.title;
+          pEl.innerHTML = `<p>${escapeHtml(item.p1)}</p><p>${escapeHtml(item.p2)}</p>`;
+        };
+        render();
+        window.setInterval(() => {
+          if (document.hidden) return;
+          idx = (idx + 1) % ENDING_WELCOME_ITEMS.length;
+          const isSlide = count++ % 2 === 1;
+          frame.classList.add(isSlide ? "anim-slide-out" : "anim-fade-out");
+          window.setTimeout(() => {
+            render();
+            frame.classList.remove("anim-fade-out", "anim-slide-out");
+            if (isSlide) {
+              frame.classList.add("anim-slide-in-prep");
+              void frame.offsetWidth;
+              requestAnimationFrame(() => frame.classList.remove("anim-slide-in-prep"));
+            }
+          }, 480);
+        }, 6800);
+      }
+
+      // Red & Blue Interactive Ambient Particles + Connecting Lines
+      function initAmbientVisuals() {
+        const pCanvas = document.getElementById("ambientParticles");
+        const bgVid = document.getElementById("bgVideo");
+        if (!pCanvas) return;
+        const ctx = pCanvas.getContext("2d");
+        if (!ctx) return;
+
+        let width = (pCanvas.width = window.innerWidth);
+        let height = (pCanvas.height = window.innerHeight);
+        const pointer = { x: width * 0.5, y: height * 0.35 };
+
+        window.addEventListener("resize", () => {
+          width = pCanvas.width = window.innerWidth;
+          height = pCanvas.height = window.innerHeight;
+        });
+        window.addEventListener("mousemove", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+        window.addEventListener("scroll", () => {
+          if (bgVid) bgVid.style.transform = `scale(1.03) translateY(${Math.min(window.scrollY * 0.03, 18)}px)`;
+        }, { passive: true });
+
+        const dots = Array.from({ length: 28 }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: 1.5 + Math.random() * 1.8,
+          isRed: i % 2 === 0
+        }));
+
+        function step() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            d.x += d.vx; d.y += d.vy;
+            if (d.x < 0 || d.x > width) d.vx *= -1;
+            if (d.y < 0 || d.y > height) d.vy *= -1;
+
+            const dist = Math.hypot(pointer.x - d.x, pointer.y - d.y);
+            const alpha = dist < 160 ? 0.72 : 0.28;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = d.isRed ? `rgba(239, 68, 68, ${alpha})` : `rgba(59, 130, 246, ${alpha})`;
+            ctx.fill();
+
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.moveTo(d.x, d.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = d.isRed ? "rgba(239, 68, 68, 0.18)" : "rgba(59, 130, 246, 0.18)";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function initHalfPageScrollCookiePrompt() {
+        const banner = document.getElementById("cookieConsentBanner");
+        const acceptBtn = document.getElementById("acceptCookiesBtn");
+        const declineBtn = document.getElementById("declineCookiesBtn");
+        if (!banner || !acceptBtn || !declineBtn) return;
+        try { if (window.localStorage.getItem("gomution_cookie_consent")) return; } catch (_e) {}
+        let triggered = false;
+        const evalDepth = () => {
+          if (triggered) return;
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          if ((window.scrollY || 0) / max >= 0.5) { triggered = true; banner.classList.add("visible"); }
+        };
+        window.addEventListener("scroll", evalDepth, { passive: true });
+        acceptBtn.addEventListener("click", () => {
+          try {
+            window.localStorage.setItem("gomution_cookie_consent", "accepted");
+            document.cookie = "gomution_pref=accepted; path=/; max-age=31536000; SameSite=Lax";
+          } catch (_e) {}
+          banner.classList.remove("visible");
+        });
+        declineBtn.addEventListener("click", () => {
+          try { window.localStorage.setItem("gomution_cookie_consent", "deferred"); } catch (_e) {}
+          banner.classList.remove("visible");
+        });
+      }
+
+      applyDynamicPhrasing();
+      hydrateDeveloperPageControls();
+      initAmbientVisuals();
+      hydrateBackgroundVideo();
+      hydrateDeveloperSpotlights();
+      verifySessionHandshake();
+      initWelcomeStage();
+      initHalfPageScrollCookiePrompt();
+    })();
+  </script>
+</body>
+</html>
