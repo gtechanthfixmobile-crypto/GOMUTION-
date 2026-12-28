@@ -1,1 +1,1955 @@
-good
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GOMUTION — Feed Stream</title>
+  <link rel="stylesheet" href="../../All_css/global.css" onerror="this.remove()" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #121722;
+      --surface-2: #192131;
+      --surface-3: #222c40;
+      --ink: #f1f5f9;
+      --muted: #9aa7bc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --radius: 16px;
+      --topbar-h: 156px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --z-base: 1;
+      --z-topbar: 50;
+      --z-backdrop: 58;
+      --z-bubble: 60;
+      --z-menu: 66;
+      --z-drawer: 72;
+      --z-modal: 85;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(239, 68, 68, 0.12), transparent 60%),
+        radial-gradient(900px 420px at 88% -6%, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      overflow-x: clip;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-topbar);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 12, 18, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: grid;
+      gap: 10px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 1.15rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      background: linear-gradient(115deg, #ef4444 0%, #090c12 52%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.16));
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .status-dot.green { background: var(--accent-2); box-shadow: 0 0 8px rgba(34, 197, 94, 0.8); }
+    .status-dot.yellow { background: var(--warn); box-shadow: 0 0 8px rgba(245, 158, 11, 0.75); }
+    .status-dot.red { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.75); }
+
+    .primary-nav, .quick-actions, .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .nav-pill, .top-chip, .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 150ms var(--ease), color 150ms var(--ease), background 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .icon-btn { background: var(--surface-2); color: var(--ink); }
+    .nav-pill svg, .top-chip svg, .icon-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .nav-pill:hover, .top-chip:hover, .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .nav-pill.active {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-3);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.16);
+    }
+
+    .top-chip.active, .icon-btn.active {
+      color: var(--accent);
+      border-color: var(--border-strong);
+      background: rgba(56, 189, 248, 0.11);
+    }
+
+    .nav-pill:active, .top-chip:active, .icon-btn:active { transform: scale(0.96); }
+
+    .search-wrap { position: relative; display: flex; align-items: center; }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 82px 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    .search-submit {
+      position: absolute;
+      right: 6px;
+      border: 0;
+      background: var(--accent);
+      color: #051018;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(4px);
+      transition: opacity 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    .search-wrap.has-query .search-submit {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 180ms var(--ease);
+    }
+
+    .tab-btn[aria-selected="true"] { color: var(--ink); }
+
+    .tab-badge {
+      background: var(--accent);
+      color: #051018;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .tab-badge[hidden] { display: none; }
+
+    .tab-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: 0;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      transition: transform 220ms var(--ease), width 220ms var(--ease);
+    }
+
+    .layer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-backdrop);
+      background: rgba(3, 6, 12, 0.52);
+      backdrop-filter: blur(2px);
+      display: none;
+    }
+
+    .layer-backdrop.open { display: block; }
+
+    .user-menu, .action-menu {
+      position: fixed;
+      top: calc(var(--topbar-h) + 8px);
+      right: 16px;
+      width: min(324px, calc(100vw - 32px));
+      max-height: calc(100dvh - var(--topbar-h) - 24px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      z-index: var(--z-menu);
+      display: none;
+      gap: 7px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    .user-menu.open, .action-menu.open { display: grid; }
+
+    .menu-action, .menu-link, .menu-select-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .menu-action:hover, .menu-link:hover, .menu-select-row:hover {
+      background: var(--surface-3);
+      border-color: var(--border);
+    }
+
+    .menu-action svg, .menu-link svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+
+    .menu-select {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    .status-strip {
+      max-width: 840px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .pill.offline { border-color: rgba(239, 68, 68, 0.48); color: #fca5a5; }
+
+    .feed {
+      max-width: 840px;
+      margin: 16px auto 32px;
+      padding: 0 16px;
+      display: grid;
+      gap: 16px;
+      position: relative;
+      z-index: var(--z-base);
+    }
+
+    .skeleton-card {
+      height: 240px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite linear;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .update-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-left: 6px;
+    }
+
+    .card-title { margin: 0; font-size: 1.12rem; line-height: 1.32; font-weight: 700; }
+    .card-body { margin: 0; color: var(--muted); font-size: 0.94rem; line-height: 1.52; }
+
+    .player-shell {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #05070b;
+      border: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .player-shell video, .player-shell img {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      transition: filter 150ms linear;
+    }
+
+    .heart-burst {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+    }
+
+    .heart-burst.show { opacity: 1; transform: scale(1.15); }
+    .heart-burst svg { width: 72px; height: 72px; color: #f43f5e; filter: drop-shadow(0 6px 14px rgba(244, 63, 94, 0.55)); }
+
+    .player-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+      display: grid;
+      gap: 8px;
+    }
+
+    .seek-track { position: relative; width: 100%; height: 18px; display: flex; align-items: center; }
+
+    .pin-marker {
+      position: absolute;
+      top: 1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warn);
+      border: 1px solid #05070b;
+      transform: translateX(-50%);
+      cursor: pointer;
+      z-index: 2;
+      padding: 0;
+    }
+
+    .seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; height: 4px; position: relative; z-index: 1; }
+    .player-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 20, 30, 0.86);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .ctrl-btn svg { width: 14px; height: 14px; }
+    .ctrl-slider { width: 64px; accent-color: var(--accent); cursor: pointer; }
+    .pins-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.11);
+      color: #fde68a;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .comment-form { display: flex; gap: 8px; }
+
+    .comment-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 150ms var(--ease);
+    }
+
+    .comment-input:focus { border-color: var(--accent); }
+
+    .comments-list { display: grid; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+    .comment-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .end-sentinel { height: 2px; width: 100%; }
+
+    .end-prompt {
+      padding: 32px 20px;
+      border: 2px dashed rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      gap: 14px;
+      justify-items: center;
+      text-align: center;
+      background: rgba(18, 23, 34, 0.72);
+      display: none;
+    }
+
+    .end-prompt.active { display: grid; }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--accent);
+      color: #051018;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 150ms var(--ease);
+    }
+
+    .btn-action:hover { transform: translateY(-1px); }
+
+    .gomo-bubble {
+      position: fixed;
+      right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: var(--z-bubble);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.42);
+      transition: transform 150ms var(--ease);
+    }
+
+    .gomo-bubble:hover { transform: translateY(-2px); }
+
+    .gomo-drawer, .telemetry-modal {
+      position: fixed;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: none;
+      gap: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.74);
+    }
+
+    .gomo-drawer {
+      right: 18px;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      width: min(384px, calc(100vw - 36px));
+      z-index: var(--z-drawer);
+    }
+
+    .telemetry-modal {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(500px, calc(100vw - 32px));
+      z-index: var(--z-modal);
+    }
+
+    .gomo-drawer.open, .telemetry-modal.open { display: grid; }
+    .gomo-log { max-height: 220px; overflow: auto; display: grid; gap: 8px; font-size: 0.85rem; }
+
+    .telemetry-pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: #070a10;
+      color: #a5f3fc;
+      font-size: 0.79rem;
+      overflow: auto;
+      max-height: 280px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 10px; gap: 8px; }
+      .nav-pill, .top-chip, .icon-btn { padding: 6px 10px; font-size: 0.75rem; }
+      .card { padding: 14px; }
+      .user-menu, .action-menu { right: 12px; width: calc(100vw - 24px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="layer-backdrop" id="layerBackdrop" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar" role="banner">
+    <div class="topbar-row">
+      <a class="brand" href="../../index.html" aria-label="GOMUTION Home">
+        <span class="status-dot green" id="brandStatusDot" title="System status"></span>
+        <span class="brand-text">GOMUTION</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-pill active" href="./feed-stream.html"><i data-lucide="home"></i><span>Home</span></a>
+        <a class="nav-pill" href="./short-stream.html"><i data-lucide="clapperboard"></i><span>Shorts</span></a>
+        <a class="nav-pill" href="./profile-webpage.html"><i data-lucide="user"></i><span>You</span></a>
+      </nav>
+
+      <div class="quick-actions" aria-label="Quick actions">
+        <button class="top-chip" id="topFollowBtn" type="button"><i data-lucide="user-plus"></i><span>Follow</span></button>
+        <button class="top-chip" id="topLikeBtn" type="button"><i data-lucide="heart"></i><span>Like</span></button>
+        <a class="top-chip" href="../chat.html"><i data-lucide="message-circle"></i><span>DM</span></a>
+        <a class="top-chip" href="./studio.html"><i data-lucide="plus"></i><span>Add</span></a>
+      </div>
+    </div>
+
+    <div class="search-wrap" id="searchWrap">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search builds, circuits, streams..." autocomplete="off" />
+      <button class="search-submit" id="searchSubmitBtn" type="button">Search</button>
+    </div>
+
+    <div class="tabs-row">
+      <nav class="tabs" role="tablist" aria-label="Feed sections">
+        <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+        <button class="tab-btn" role="tab" data-tab="explore" aria-selected="true">For You</button>
+        <button class="tab-btn" role="tab" data-tab="following" aria-selected="false">
+          <span>Subscriptions</span>
+          <span class="tab-badge" id="subBadge" hidden>0</span>
+        </button>
+        <button class="tab-btn" role="tab" data-tab="photo" aria-selected="false">Photo</button>
+      </nav>
+
+      <div class="header-controls">
+        <button class="icon-btn" id="menuToggleBtn" type="button" aria-expanded="false" aria-controls="userMenu"><i data-lucide="user"></i><span>Account</span></button>
+        <button class="icon-btn" id="actionToggleBtn" type="button" aria-expanded="false" aria-controls="actionMenu"><i data-lucide="sliders-horizontal"></i><span>Controls</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="status-strip" aria-live="polite">
+    <span class="pill" id="netPill"><span class="status-dot green" id="netDot"></span><span id="netText">Online</span></span>
+    <span class="pill" id="syncPill"><span class="status-dot yellow" id="syncDot"></span><span id="syncText">Cache</span></span>
+    <span class="pill" id="vaultPill"><span class="status-dot yellow" id="vaultDot"></span><span id="vaultText">Vault</span></span>
+    <span class="pill" id="qualityPill">Quality: Auto</span>
+    <span class="pill" id="queuePill">Queue: 0</span>
+    <span class="pill" id="telemetryPill">Stream: Idle</span>
+  </section>
+
+  <aside class="user-menu" id="userMenu" aria-label="Account menu">
+    <div style="font-size:0.85rem;color:var(--muted);padding:2px 6px;">
+      Signed in: <strong id="userHandle">@gomo</strong>
+    </div>
+    <button class="menu-action" id="toggleRoleBtn" type="button">
+      <span>Toggle Status</span>
+      <span id="roleBadgeText">Student</span>
+    </button>
+    <a class="menu-link" href="../chat.html"><i data-lucide="message-square"></i><span>Messages</span></a>
+    <a class="menu-link" href="../../gomoai.html"><i data-lucide="sparkles"></i><span>Ask AI (gomo.ai)</span></a>
+    <a class="menu-link" href="./studio.html"><i data-lucide="layout-grid"></i><span>Studio &amp; Uploads</span></a>
+    <a class="menu-link" href="./settings.html"><i data-lucide="settings"></i><span>Stream Settings</span></a>
+    <a class="menu-link" href="../auth.html"><i data-lucide="user-switch"></i><span>Switch Account</span></a>
+  </aside>
+
+  <aside class="action-menu" id="actionMenu" aria-label="Feed controls">
+    <div class="menu-select-row">
+      <span>Quality Switcher</span>
+      <select class="menu-select" id="qualitySelect">
+        <option value="auto">Auto (Adaptive)</option>
+        <option value="1080p">1080p HD</option>
+        <option value="720p">720p</option>
+        <option value="360p">360p (Saver)</option>
+      </select>
+    </div>
+    <button class="menu-action" id="refreshCatalogBtn" type="button">
+      <span>Sync All RTDB Videos</span>
+      <i data-lucide="refresh-cw"></i>
+    </button>
+    <button class="menu-action" id="toggleSavedFilterBtn" type="button">
+      <span>Saved Collection View</span>
+      <i data-lucide="bookmark"></i>
+    </button>
+    <button class="menu-action" id="reportActiveBtn" type="button">
+      <span>Report / Flag Active Item</span>
+      <i data-lucide="flag"></i>
+    </button>
+    <button class="menu-action" id="muteCreatorBtn" type="button">
+      <span>Mute Creator</span>
+      <i data-lucide="volume-x"></i>
+    </button>
+    <button class="menu-action" id="debugTelemetryBtn" type="button">
+      <span>Debug Telemetry</span>
+      <i data-lucide="activity"></i>
+    </button>
+  </aside>
+
+  <main class="feed" id="feedContainer" aria-live="polite">
+    <div class="skeleton-card" aria-hidden="true"></div>
+    <div class="skeleton-card" aria-hidden="true"></div>
+  </main>
+
+  <section class="feed" id="endFeedContainer">
+    <div class="end-sentinel" id="endSentinel" aria-hidden="true"></div>
+    <div class="end-prompt" id="endPrompt">
+      <i data-lucide="sparkles" style="width:32px;height:32px;color:var(--accent);"></i>
+      <div>
+        <h3 style="margin:0;font-size:1.1rem;color:var(--ink);">You've reached the end of the platform videos.</h3>
+        <p style="margin:4px 0 0;font-size:0.85rem;color:var(--muted);">Add your own build or stream to keep GOMUTION moving.</p>
+      </div>
+      <a class="btn-action" href="./studio.html"><i data-lucide="plus"></i><span>Add New Stream</span></a>
+    </div>
+  </section>
+
+  <button class="gomo-bubble" id="gomoBubbleBtn" type="button" aria-expanded="false" aria-controls="gomoDrawer">
+    <i data-lucide="sparkles" style="width:16px;height:16px;"></i><span>Gomo AI</span>
+  </button>
+
+  <section class="gomo-drawer" id="gomoDrawer" aria-label="Gomo AI Assistant">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Gomo AI Bridge</strong>
+      <button class="icon-btn" id="gomoAbortBtn" type="button"><i data-lucide="x"></i><span>Cancel</span></button>
+    </div>
+    <div class="gomo-log" id="gomoLog"></div>
+    <form class="comment-form" id="gomoForm">
+      <input class="comment-input" id="gomoPrompt" type="text" placeholder="Ask about feed, circuits, or RTDB..." />
+      <button class="icon-btn" type="submit"><i data-lucide="send"></i><span>Send</span></button>
+    </form>
+  </section>
+
+  <section class="telemetry-modal" id="telemetryModal" aria-label="Stream Telemetry" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Live Stream Telemetry</strong>
+      <button class="icon-btn" id="closeTelemetryBtn" type="button"><i data-lucide="x"></i><span>Close</span></button>
+    </div>
+    <pre class="telemetry-pre" id="telemetryPre">{}</pre>
+  </section>
+
+  <script type="module">
+    async function optionalImport(path) {
+      try {
+        return await import(path);
+      } catch {
+        return {};
+      }
+    }
+
+    const [
+      schemaMod,
+      manifestMod,
+      cacheMod,
+      servicesMod,
+      searchMod,
+      authMod,
+      playerMod,
+      stateMod
+    ] = await Promise.all([
+      optionalImport("./schema.js"),
+      optionalImport("./manifest.js"),
+      optionalImport("./cacheManager.js"),
+      optionalImport("./services.js"),
+      optionalImport("./search.js"),
+      optionalImport("./auth.js"),
+      optionalImport("./streamPlayer.js"),
+      optionalImport("./streamState.js")
+    ]);
+
+    const manifest = manifestMod.manifest || {};
+    const cacheManager = cacheMod.cacheManager || {};
+    const services = servicesMod.services || {};
+    const searchIndex = searchMod.searchIndex || {};
+    const authState = authMod.authState || {};
+    const streamPlayer = playerMod.streamPlayer || {
+      play: (_id, vid) => vid?.play?.().catch(() => {}),
+      pause: (_id, vid) => vid?.pause?.()
+    };
+
+    const localStreamState = {
+      items: [],
+      followed: [],
+      activeId: null,
+      status: "idle",
+      bitrate: null,
+      seenSubCount: 0
+    };
+
+    const streamState = stateMod.streamState || {
+      setItems: (items) => { localStreamState.items = items; },
+      setFollowedCreators: (list) => { localStreamState.followed = list; },
+      setBitrate: (b) => { localStreamState.bitrate = b; },
+      setActive: (id, status) => { localStreamState.activeId = id; localStreamState.status = status; },
+      setStatus: (status) => { localStreamState.status = status; },
+      getSnapshot: () => ({ activeId: localStreamState.activeId, status: localStreamState.status, bitrate: localStreamState.bitrate }),
+      getSubscriptionUpdateCount: () => 0,
+      markSubscriptionsSeen: () => {},
+      getSubscriptionFeedItems: () => localStreamState.items.filter((x) => localStreamState.followed.includes(String(x.author || "").toLowerCase()))
+    };
+
+    const USER_KEY = authState.getActiveUserKey?.() || "gomution_active_user";
+    const CACHE_KEY = `${USER_KEY}_feed_cache_v7`;
+    const WATCH_VAULT_KEY = `${USER_KEY}_watch_vault_v3`;
+
+    services.prewarm?.();
+
+    const DEFAULT_ITEMS = [
+      {
+        id: "vid-1",
+        type: "video",
+        tab: "explore",
+        author: "Scientist Godfrey",
+        title: "Nomad's Class-AB Rig — Bias & Thermal Check",
+        body: "Live multimeter verification on the two-stage push-pull stage.",
+        media: "../../uploaded_asset/class-ab-preview.mp4",
+        poster: "../../uploaded_asset/class-ab-poster.jpg",
+        views: 0,
+        likes: 0,
+        comments: [],
+        createdAt: 1
+      },
+      {
+        id: "img-2",
+        type: "photo",
+        tab: "photo",
+        author: "GOMUTION",
+        title: "Cut PVC Chassis — Dual DC Motor Mount",
+        body: "Lightweight steering linkage prototype before telemetry wiring.",
+        media: "../../assets/Gallery/gomution-logo.jpg",
+        views: 0,
+        likes: 0,
+        comments: [],
+        createdAt: 0
+      }
+    ];
+
+    const QUALITY_BITRATES = { auto: null, "1080p": 4500, "720p": 2200, "360p": 800 };
+
+    const state = {
+      tab: (location.hash || "#explore").replace("#", "") || "explore",
+      query: "",
+      quality: "auto",
+      playbackSpeed: 1,
+      role: authState.getActiveRole?.() || "Student",
+      savedOnly: false,
+      savedIds: new Set(),
+      mutedCreators: new Set(),
+      followedCreators: new Set(),
+      viewedIds: new Set(),
+      circuitPins: {},
+      watchPositions: {},
+      vaultEncrypted: false,
+      lastCommentAt: 0,
+      items: []
+    };
+
+    const els = {
+      backdrop: document.getElementById("layerBackdrop"),
+      topbar: document.getElementById("topbar"),
+      tabs: [...document.querySelectorAll(".tab-btn")],
+      subBadge: document.getElementById("subBadge"),
+      indicator: document.getElementById("tabIndicator"),
+      brandStatusDot: document.getElementById("brandStatusDot"),
+      menuToggle: document.getElementById("menuToggleBtn"),
+      userMenu: document.getElementById("userMenu"),
+      userHandle: document.getElementById("userHandle"),
+      toggleRole: document.getElementById("toggleRoleBtn"),
+      roleBadgeText: document.getElementById("roleBadgeText"),
+      actionToggle: document.getElementById("actionToggleBtn"),
+      actionMenu: document.getElementById("actionMenu"),
+      qualitySelect: document.getElementById("qualitySelect"),
+      qualityPill: document.getElementById("qualityPill"),
+      netPill: document.getElementById("netPill"),
+      netDot: document.getElementById("netDot"),
+      netText: document.getElementById("netText"),
+      syncDot: document.getElementById("syncDot"),
+      syncText: document.getElementById("syncText"),
+      vaultDot: document.getElementById("vaultDot"),
+      vaultText: document.getElementById("vaultText"),
+      queuePill: document.getElementById("queuePill"),
+      telemetryPill: document.getElementById("telemetryPill"),
+      searchWrap: document.getElementById("searchWrap"),
+      searchInput: document.getElementById("searchInput"),
+      searchSubmit: document.getElementById("searchSubmitBtn"),
+      feed: document.getElementById("feedContainer"),
+      endSentinel: document.getElementById("endSentinel"),
+      endPrompt: document.getElementById("endPrompt"),
+      topFollowBtn: document.getElementById("topFollowBtn"),
+      topLikeBtn: document.getElementById("topLikeBtn"),
+      gomoBubble: document.getElementById("gomoBubbleBtn"),
+      gomoDrawer: document.getElementById("gomoDrawer"),
+      gomoForm: document.getElementById("gomoForm"),
+      gomoPrompt: document.getElementById("gomoPrompt"),
+      gomoLog: document.getElementById("gomoLog"),
+      gomoAbort: document.getElementById("gomoAbortBtn"),
+      telemetryModal: document.getElementById("telemetryModal"),
+      telemetryPre: document.getElementById("telemetryPre")
+    };
+
+    function syncTopbarHeight() {
+      if (!els.topbar) return;
+      document.documentElement.style.setProperty("--topbar-h", `${els.topbar.offsetHeight}px`);
+    }
+
+    if ("ResizeObserver" in window && els.topbar) {
+      new ResizeObserver(syncTopbarHeight).observe(els.topbar);
+    }
+
+    let aiBridgeModule = null;
+    async function getAiBridge() {
+      if (!aiBridgeModule) {
+        const mod = await optionalImport("./aiBridge.js");
+        aiBridgeModule = mod.aiBridge || {
+          query: async () => "Gomo AI bridge module is not attached yet."
+        };
+      }
+      return aiBridgeModule;
+    }
+
+    const escapeHtml = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    const formatTime = (ts) =>
+      ts ? new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "just now";
+
+    const formatSeconds = (sec) => {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    };
+
+    const normAuthor = (name) => String(name || "").trim().toLowerCase();
+
+    function setDotColor(dotEl, color) {
+      if (dotEl) dotEl.className = `status-dot ${color}`;
+    }
+
+    function setSyncStatus(label, dotColor = "yellow") {
+      if (els.syncText) els.syncText.textContent = label;
+      setDotColor(els.syncDot, dotColor);
+    }
+
+    function setVaultStatus(label, dotColor = "yellow") {
+      if (els.vaultText) els.vaultText.textContent = label;
+      setDotColor(els.vaultDot, dotColor);
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        localStorage.setItem(key, value);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    let vaultKeyPromise = null;
+    async function getVaultKey() {
+      if (!globalThis.crypto?.subtle) return null;
+      if (!vaultKeyPromise) {
+        const seed = new TextEncoder().encode(`gomution-vault:${USER_KEY}:${location.origin}`);
+        vaultKeyPromise = crypto.subtle
+          .digest("SHA-256", seed)
+          .then((hash) => crypto.subtle.importKey("raw", hash, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]))
+          .catch(() => null);
+      }
+      return vaultKeyPromise;
+    }
+
+    function buildVaultPayload() {
+      return {
+        role: state.role,
+        quality: state.quality,
+        playbackSpeed: state.playbackSpeed,
+        watchPositions: state.watchPositions,
+        circuitPins: state.circuitPins,
+        updatedAt: Date.now()
+      };
+    }
+
+    function applyVaultPayload(vault) {
+      if (!vault || typeof vault !== "object") return;
+      if (vault.role) state.role = vault.role;
+      if (vault.quality) state.quality = vault.quality;
+      if (vault.playbackSpeed) state.playbackSpeed = Number(vault.playbackSpeed) || 1;
+      if (vault.watchPositions && typeof vault.watchPositions === "object") state.watchPositions = vault.watchPositions;
+      if (vault.circuitPins && typeof vault.circuitPins === "object") state.circuitPins = vault.circuitPins;
+    }
+
+    async function saveWatchVault() {
+      const payload = buildVaultPayload();
+      const rawJson = JSON.stringify(payload);
+      const key = await getVaultKey();
+      if (key) {
+        try {
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const cipher = await crypto.subtle.encrypt(
+            { name: "AES-GCM", iv },
+            key,
+            new TextEncoder().encode(rawJson)
+          );
+          const packet = JSON.stringify({
+            enc: "GCM",
+            iv: Array.from(iv),
+            data: Array.from(new Uint8Array(cipher))
+          });
+          if (safeStorageSet(WATCH_VAULT_KEY, packet)) {
+            state.vaultEncrypted = true;
+            setVaultStatus("Vault AES", "green");
+            return;
+          }
+        } catch {}
+      }
+      safeStorageSet(WATCH_VAULT_KEY, rawJson);
+      state.vaultEncrypted = false;
+      setVaultStatus("Vault Local", "yellow");
+    }
+
+    async function hydrateWatchVault() {
+      const raw = localStorage.getItem(WATCH_VAULT_KEY);
+      if (!raw) {
+        setVaultStatus("Vault Ready", "yellow");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed?.enc === "GCM" && Array.isArray(parsed.iv) && Array.isArray(parsed.data)) {
+          const key = await getVaultKey();
+          if (key) {
+            const plain = await crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: new Uint8Array(parsed.iv) },
+              key,
+              new Uint8Array(parsed.data)
+            );
+            applyVaultPayload(JSON.parse(new TextDecoder().decode(plain)));
+            state.vaultEncrypted = true;
+            setVaultStatus("Vault AES", "green");
+            return;
+          }
+        }
+        applyVaultPayload(parsed);
+        setVaultStatus("Vault Local", "yellow");
+      } catch {
+        setVaultStatus("Vault Reset", "red");
+      }
+    }
+
+    const preCachedUrls = new Set();
+    function preCacheTopStreams(items = []) {
+      const topVideos = items.filter((v) => v?.type === "video" && v?.media).slice(0, 3);
+      for (const v of topVideos) {
+        if (preCachedUrls.has(v.media)) continue;
+        preCachedUrls.add(v.media);
+        cacheManager.preloadMedia?.(v.media);
+      }
+    }
+
+    function evaluateAdaptiveBitrate() {
+      if (state.quality !== "auto") return;
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      let target = "720p";
+      if (conn) {
+        const eff = String(conn.effectiveType || "");
+        const dl = Number(conn.downlink || 0);
+        if (conn.saveData || /2g|slow-2g/.test(eff) || (dl > 0 && dl < 1)) target = "360p";
+        else if (eff === "4g" && dl >= 5) target = "1080p";
+      }
+      streamState.setBitrate?.(QUALITY_BITRATES[target] ?? null);
+      if (els.qualityPill) els.qualityPill.textContent = `Quality: Auto (${target})`;
+    }
+
+    function attachZeroPosterCapture(video, itemId) {
+      if (!video || video.getAttribute("poster")) return;
+      video.addEventListener("loadeddata", () => {
+        try {
+          if (!video.videoWidth || !video.videoHeight) return;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.min(640, video.videoWidth);
+          canvas.height = Math.round((canvas.width / video.videoWidth) * video.videoHeight);
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+          video.setAttribute("poster", dataUrl);
+          const item = state.items.find((x) => x.id === itemId);
+          if (item && !item.poster) {
+            item.poster = dataUrl;
+            saveCacheSync();
+          }
+        } catch {}
+      }, { once: true });
+    }
+
+    function shouldSaveData() {
+      if (state.quality === "360p") return false;
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      return Boolean(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
+    }
+
+    function loadCacheSync() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.items = Array.isArray(parsed.items) && parsed.items.length ? parsed.items : DEFAULT_ITEMS;
+          state.savedIds = new Set(parsed.savedIds || []);
+          state.mutedCreators = new Set((parsed.mutedCreators || []).map(normAuthor));
+          state.followedCreators = new Set((parsed.followedCreators || []).map(normAuthor));
+          streamState.setItems?.(state.items);
+          streamState.setFollowedCreators?.([...state.followedCreators]);
+          return;
+        }
+      } catch {}
+      state.items = DEFAULT_ITEMS;
+      streamState.setItems?.(state.items);
+    }
+
+    function saveCacheSync() {
+      safeStorageSet(
+        CACHE_KEY,
+        JSON.stringify({
+          items: state.items,
+          savedIds: [...state.savedIds],
+          mutedCreators: [...state.mutedCreators],
+          followedCreators: [...state.followedCreators]
+        })
+      );
+      void saveWatchVault();
+    }
+
+    function mergeCatalogItems(fullItems = [], liveMetrics = {}) {
+      if (!Array.isArray(fullItems) || !fullItems.length) {
+        let changed = false;
+        for (const item of state.items) {
+          const m = liveMetrics[item.id];
+          if (!m) continue;
+          if (typeof m.likes === "number" && m.likes !== item.likes) { item.likes = m.likes; changed = true; }
+          if (typeof m.views === "number" && m.views !== item.views) { item.views = m.views; changed = true; }
+        }
+        if (changed) {
+          streamState.setItems?.(state.items);
+          saveCacheSync();
+          renderFeed();
+        }
+        return;
+      }
+
+      const existingById = new Map(state.items.map((x) => [String(x.id), x]));
+      state.items = fullItems.map((remote) => {
+        const id = String(remote.id);
+        const local = existingById.get(id);
+        const m = liveMetrics[id];
+        return {
+          ...(local || {}),
+          ...remote,
+          id,
+          poster: remote.poster || local?.poster || "",
+          views: typeof m?.views === "number" ? m.views : Number(remote.views ?? local?.views ?? 0),
+          likes: typeof m?.likes === "number" ? m.likes : Number(remote.likes ?? local?.likes ?? 0),
+          comments: Array.isArray(remote.comments) && remote.comments.length ? remote.comments : (local?.comments || [])
+        };
+      });
+
+      streamState.setItems?.(state.items);
+      saveCacheSync();
+      preCacheTopStreams(state.items);
+      updateSubscriptionBadge();
+      renderFeed();
+    }
+
+    function updateSubscriptionBadge() {
+      const count = streamState.getSubscriptionUpdateCount?.() || 0;
+      if (!els.subBadge) return;
+      els.subBadge.textContent = String(count);
+      els.subBadge.hidden = count <= 0;
+    }
+
+    function getActiveItem() {
+      const snap = streamState.getSnapshot?.() || {};
+      return state.items.find((x) => x.id === snap.activeId) || state.items[0] || null;
+    }
+
+    function syncTopFollowButton() {
+      const active = getActiveItem();
+      const following = active ? state.followedCreators.has(normAuthor(active.author)) : false;
+      els.topFollowBtn.classList.toggle("active", following);
+      const span = els.topFollowBtn.querySelector("span");
+      if (span) span.textContent = following ? "Following" : "Follow";
+    }
+
+    function syncTelemetry() {
+      const snap = streamState.getSnapshot?.() || {};
+      els.telemetryPill.textContent = `Stream: ${snap.activeId ? `${snap.status || "Playing"} ${snap.activeId}` : "Idle"}`;
+      syncTopFollowButton();
+    }
+
+    function positionIndicator() {
+      const active = els.tabs.find((b) => b.dataset.tab === state.tab) || els.tabs[0];
+      if (!active || !els.indicator) return;
+      els.indicator.style.width = `${active.offsetWidth}px`;
+      els.indicator.style.transform = `translateX(${active.offsetLeft - 5}px)`;
+    }
+
+    function setTab(nextTab) {
+      const valid = ["explore", "following", "photo"].includes(nextTab) ? nextTab : "explore";
+      state.tab = valid;
+      history.replaceState(null, "", `#${valid}`);
+      els.tabs.forEach((btn) => btn.setAttribute("aria-selected", String(btn.dataset.tab === valid)));
+      if (valid === "following") {
+        streamState.markSubscriptionsSeen?.();
+        updateSubscriptionBadge();
+      }
+      positionIndicator();
+      renderFeed();
+    }
+
+    const endObserver = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.some((entry) => entry.isIntersecting);
+        els.endPrompt.classList.toggle("active", hit && state.items.length > 0);
+      },
+      { threshold: 0.05 }
+    );
+    if (els.endSentinel) endObserver.observe(els.endSentinel);
+
+    let observeTimer = null;
+    const viewTimers = new Map();
+
+    function pauseOtherVideos(activeId) {
+      for (const card of els.feed.querySelectorAll(".card")) {
+        const id = card.dataset.id;
+        if (!id || id === activeId) continue;
+        const vid = card.querySelector("video");
+        if (vid && !vid.paused) {
+          streamPlayer.pause(id, vid);
+          syncPlayIcon(card, false);
+        }
+      }
+    }
+
+    const mediaObserver = new IntersectionObserver(
+      (entries) => {
+        clearTimeout(observeTimer);
+        observeTimer = setTimeout(() => {
+          for (const entry of entries) {
+            const card = entry.target;
+            const video = card.querySelector("video");
+            const id = card.dataset.id;
+            if (!video || !id) continue;
+
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.6 && !shouldSaveData()) {
+              pauseOtherVideos(id);
+              video.playbackRate = state.playbackSpeed;
+              streamPlayer.play(id, video);
+              streamState.setActive?.(id, "playing");
+              syncPlayIcon(card, true);
+              syncTelemetry();
+
+              if (!state.viewedIds.has(id) && !viewTimers.has(id)) {
+                const timer = setTimeout(async () => {
+                  viewTimers.delete(id);
+                  if (state.viewedIds.has(id)) return;
+                  state.viewedIds.add(id);
+                  const target = state.items.find((x) => x.id === id);
+                  if (target) {
+                    target.views = Number(target.views || 0) + 1;
+                    saveCacheSync();
+                    const headRight = card.querySelector(".card-head span:last-child");
+                    if (headRight) headRight.textContent = `${target.views} views · ${target.likes} likes`;
+                    if (USER_KEY) {
+                      await services.enqueueDelta?.({ type: "view", id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
+                    }
+                  }
+                }, 3000);
+                viewTimers.set(id, timer);
+              }
+            } else {
+              if (viewTimers.has(id)) {
+                clearTimeout(viewTimers.get(id));
+                viewTimers.delete(id);
+              }
+              streamPlayer.pause(id, video);
+              syncPlayIcon(card, false);
+            }
+          }
+        }, 110);
+      },
+      { threshold: [0.2, 0.6] }
+    );
+
+    function syncPlayIcon(card, playing) {
+      const btn = card?.querySelector('[data-pctrl="toggle"] i');
+      if (!btn) return;
+      btn.setAttribute("data-lucide", playing ? "pause" : "play");
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    }
+
+    function renderFeed() {
+      const q = state.query.trim().toLowerCase();
+      searchIndex.reindex?.(state.items);
+
+      const sourceList =
+        state.tab === "following"
+          ? streamState.getSubscriptionFeedItems?.() || []
+          : state.items;
+
+      const visible = sourceList.filter((item) => {
+        if (state.mutedCreators.has(normAuthor(item.author))) return false;
+        if (state.savedOnly && !state.savedIds.has(item.id)) return false;
+        const tabOk =
+          state.tab === "explore" ||
+          state.tab === "following" ||
+          (state.tab === "photo" && (item.type === "photo" || item.tab === "photo"));
+        const queryOk = searchIndex.match
+          ? searchIndex.match(item, q)
+          : !q || `${item.title} ${item.body} ${item.author}`.toLowerCase().includes(q);
+        return tabOk && queryOk;
+      });
+
+      mediaObserver.disconnect();
+      els.feed.innerHTML = "";
+
+      if (!visible.length) {
+        const msg =
+          state.tab === "following"
+            ? "No subscription updates yet. Tap Follow on any creator to get free new video updates here."
+            : `No matching items in <strong>${escapeHtml(state.tab)}</strong>.`;
+        els.feed.innerHTML = `<div class="card"><p class="card-body">${msg}</p></div>`;
+        els.endPrompt.classList.remove("active");
+        return;
+      }
+
+      const saveData = shouldSaveData();
+      const frag = document.createDocumentFragment();
+
+      for (const item of visible) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.id = item.id;
+
+        const isSaved = state.savedIds.has(item.id);
+        const isFollowing = state.followedCreators.has(normAuthor(item.author));
+        const updateTag = item.isUnreadUpdate ? `<span class="update-pill">New Update</span>` : "";
+        const pins = Array.isArray(state.circuitPins[item.id]) ? state.circuitPins[item.id] : [];
+
+        const pinMarkersHtml = pins
+          .map(
+            (p) =>
+              `<button class="pin-marker" type="button" data-pin-seek="${Number(p.time || 0)}" style="left:${Math.min(98, Math.max(2, Number(p.pct || 0)))}%" title="${escapeHtml(p.note)} (${formatSeconds(p.time)})"></button>`
+          )
+          .join("");
+
+        const pinChipsHtml = pins.length
+          ? `<div class="pins-row">${pins
+              .map(
+                (p) =>
+                  `<button class="pin-chip" type="button" data-pin-seek="${Number(p.time || 0)}"><i data-lucide="map-pin" style="width:12px;height:12px;"></i>${formatSeconds(p.time)} · ${escapeHtml(p.note)}</button>`
+              )
+              .join("")}</div>`
+          : "";
+
+        const mediaHtml = item.media
+          ? item.type === "video" && !saveData
+            ? `
+              <div class="player-shell" data-player-id="${escapeHtml(item.id)}">
+                <video src="${escapeHtml(item.media)}" ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ""} playsinline preload="metadata"></video>
+                <div class="heart-burst" aria-hidden="true"><i data-lucide="heart"></i></div>
+                <div class="player-controls">
+                  <div class="seek-track">
+                    ${pinMarkersHtml}
+                    <input class="seek-bar" type="range" min="0" max="100" value="0" aria-label="Seek video" />
+                  </div>
+                  <div class="player-row">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <button class="ctrl-btn" data-pctrl="toggle" type="button" aria-label="Play or pause"><i data-lucide="play"></i></button>
+                      <button class="ctrl-btn" data-pctrl="mute" type="button" aria-label="Mute or unmute"><i data-lucide="volume-2"></i></button>
+                      <input class="ctrl-slider" data-pctrl="volume" type="range" min="0" max="1" step="0.05" value="1" title="Volume" />
+                      <input class="ctrl-slider" data-pctrl="brightness" type="range" min="0.5" max="1.6" step="0.05" value="1" title="Brightness" />
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <button class="ctrl-btn" data-pctrl="pin" type="button" title="Drop time-stamped circuit pin"><i data-lucide="map-pin"></i><span>Pin</span></button>
+                      <select class="ctrl-btn" data-pctrl="speed" aria-label="Playback speed">
+                        <option value="0.75" ${state.playbackSpeed === 0.75 ? "selected" : ""}>0.75x</option>
+                        <option value="1" ${state.playbackSpeed === 1 ? "selected" : ""}>1x</option>
+                        <option value="1.25" ${state.playbackSpeed === 1.25 ? "selected" : ""}>1.25x</option>
+                        <option value="1.5" ${state.playbackSpeed === 1.5 ? "selected" : ""}>1.5x</option>
+                        <option value="2" ${state.playbackSpeed === 2 ? "selected" : ""}>2x</option>
+                      </select>
+                      <button class="ctrl-btn" data-pctrl="fullscreen" type="button" aria-label="Fullscreen"><i data-lucide="maximize"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>`
+            : `<div class="player-shell"><img src="${escapeHtml(item.poster || item.media)}" alt="${escapeHtml(item.title)}" loading="lazy" /><div class="heart-burst" aria-hidden="true"><i data-lucide="heart"></i></div></div>`
+          : "";
+
+        const commentsHtml = (item.comments || [])
+          .map(
+            (c) =>
+              `<div class="comment-item"><span><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</span><span style="opacity:.7;">${formatTime(c.createdAt)}</span></div>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="card-head">
+            <span><strong>${escapeHtml(item.author)}</strong> · ${escapeHtml(item.tab)}${updateTag}</span>
+            <span>${Number(item.views || 0)} views · ${Number(item.likes || 0)} likes</span>
+          </div>
+          <h2 class="card-title">${escapeHtml(item.title)}</h2>
+          <p class="card-body">${escapeHtml(item.body)}</p>
+          ${mediaHtml}
+          ${pinChipsHtml}
+          <div class="card-actions">
+            <button class="icon-btn" data-action="like" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="heart"></i><span>${Number(item.likes || 0)}</span></button>
+            <button class="icon-btn ${isFollowing ? "active" : ""}" data-action="follow" data-creator="${escapeHtml(item.author)}" type="button"><i data-lucide="bell"></i><span>${isFollowing ? "Subscribed" : "Follow"}</span></button>
+            <button class="icon-btn ${isSaved ? "active" : ""}" data-action="save" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="bookmark"></i><span>${isSaved ? "Saved" : "Save"}</span></button>
+            <button class="icon-btn" data-action="share" data-id="${escapeHtml(item.id)}" type="button"><i data-lucide="share-2"></i><span>Copy</span></button>
+          </div>
+          <div class="comments-list">${commentsHtml}</div>
+          <form class="comment-form" data-comment-form="${escapeHtml(item.id)}">
+            <input class="comment-input" type="text" placeholder="Write a live comment..." maxlength="280" required />
+            <button class="icon-btn" type="submit">Post</button>
+          </form>
+        `;
+
+        const video = card.querySelector("video");
+        if (video) {
+          attachZeroPosterCapture(video, item.id);
+          const savedTime = Number(state.watchPositions[item.id] || 0);
+          if (savedTime > 1) {
+            video.addEventListener("loadedmetadata", () => {
+              if (video.duration && savedTime < video.duration - 2) video.currentTime = savedTime;
+            }, { once: true });
+          }
+          let rafPending = false;
+          video.addEventListener("timeupdate", () => {
+            state.watchPositions[item.id] = video.currentTime;
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              const seek = card.querySelector(".seek-bar");
+              if (seek && video.duration) seek.value = String((video.currentTime / video.duration) * 100);
+            });
+          });
+          video.addEventListener("pause", () => void saveWatchVault());
+        }
+
+        frag.appendChild(card);
+        mediaObserver.observe(card);
+      }
+
+      els.feed.appendChild(frag);
+      if (window.lucide?.createIcons) window.lucide.createIcons();
+    }
+
+    async function toggleFollowCreator(creator) {
+      const key = normAuthor(creator);
+      if (!key) return;
+      const nextFollowing = !state.followedCreators.has(key);
+      if (nextFollowing) state.followedCreators.add(key);
+      else state.followedCreators.delete(key);
+
+      streamState.setFollowedCreators?.([...state.followedCreators]);
+      await services.setCreatorFollow?.(creator, nextFollowing).catch(() => {});
+      saveCacheSync();
+      updateSubscriptionBadge();
+      syncTopFollowButton();
+      renderFeed();
+    }
+
+    let lastTapAt = 0;
+    els.feed.addEventListener("click", async (e) => {
+      const pinSeekBtn = e.target.closest("[data-pin-seek]");
+      if (pinSeekBtn) {
+        const card = pinSeekBtn.closest(".card");
+        const video = card?.querySelector("video");
+        if (video) {
+          video.currentTime = Number(pinSeekBtn.dataset.pinSeek) || 0;
+          pauseOtherVideos(card.dataset.id);
+          video.play?.().catch(() => {});
+          syncPlayIcon(card, true);
+        }
+        return;
+      }
+
+      const shell = e.target.closest(".player-shell");
+      const pctrl = e.target.closest("[data-pctrl]");
+      if (shell && pctrl) {
+        const video = shell.querySelector("video");
+        const card = shell.closest(".card");
+        if (!video) return;
+        const type = pctrl.dataset.pctrl;
+        if (type === "toggle") {
+          if (video.paused) {
+            pauseOtherVideos(shell.dataset.playerId);
+            streamPlayer.play(shell.dataset.playerId, video);
+            streamState.setActive?.(shell.dataset.playerId, "playing");
+            syncPlayIcon(card, true);
+          } else {
+            streamPlayer.pause(shell.dataset.playerId, video);
+            streamState.setStatus?.("paused");
+            syncPlayIcon(card, false);
+          }
+        } else if (type === "mute") {
+          video.muted = !video.muted;
+        } else if (type === "fullscreen") {
+          shell.requestFullscreen?.().catch(() => {});
+        } else if (type === "pin") {
+          const itemId = shell.dataset.playerId;
+          const time = Number(video.currentTime || 0);
+          const pct = video.duration ? (time / video.duration) * 100 : 0;
+          const note = prompt(`Circuit pin note at ${formatSeconds(time)}:`, "Checkpoint");
+          if (note && note.trim()) {
+            const list = Array.isArray(state.circuitPins[itemId]) ? state.circuitPins[itemId] : [];
+            list.push({ id: `pin-${Date.now()}`, time, pct, note: note.trim().slice(0, 60) });
+            state.circuitPins[itemId] = list;
+            saveCacheSync();
+            renderFeed();
+          }
+        }
+        syncTelemetry();
+        return;
+      }
+
+      if (shell && !pctrl) {
+        const now = Date.now();
+        if (now - lastTapAt < 280) {
+          const id = shell.closest(".card")?.dataset.id;
+          const burst = shell.querySelector(".heart-burst");
+          if (burst) {
+            burst.classList.add("show");
+            setTimeout(() => burst.classList.remove("show"), 450);
+          }
+          if (id) await handleLike(id);
+        }
+        lastTapAt = now;
+        return;
+      }
+
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === "like") await handleLike(btn.dataset.id);
+      else if (action === "follow") await toggleFollowCreator(btn.dataset.creator);
+      else if (action === "save") {
+        const id = btn.dataset.id;
+        if (state.savedIds.has(id)) state.savedIds.delete(id);
+        else state.savedIds.add(id);
+        saveCacheSync();
+        renderFeed();
+      } else if (action === "share") {
+        navigator.clipboard?.writeText(`${location.origin}${location.pathname}#${state.tab}`).catch(() => {});
+        const span = btn.querySelector("span");
+        if (span) {
+          span.textContent = "Copied";
+          setTimeout(() => (span.textContent = "Copy"), 1100);
+        }
+      }
+    });
+
+    els.feed.addEventListener("input", (e) => {
+      const shell = e.target.closest(".player-shell");
+      if (!shell) return;
+      const video = shell.querySelector("video");
+      if (!video) return;
+      if (e.target.classList.contains("seek-bar") && video.duration) {
+        video.currentTime = (Number(e.target.value) / 100) * video.duration;
+      } else if (e.target.dataset.pctrl === "volume") {
+        video.volume = Number(e.target.value);
+      } else if (e.target.dataset.pctrl === "brightness") {
+        video.style.filter = `brightness(${e.target.value})`;
+      }
+    });
+
+    els.feed.addEventListener("change", (e) => {
+      const shell = e.target.closest(".player-shell");
+      if (!shell || e.target.dataset.pctrl !== "speed") return;
+      const video = shell.querySelector("video");
+      state.playbackSpeed = Number(e.target.value) || 1;
+      if (video) video.playbackRate = state.playbackSpeed;
+      saveCacheSync();
+    });
+
+    async function handleLike(id) {
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+      item.likes = Number(item.likes || 0) + 1;
+      streamState.setItems?.(state.items);
+      saveCacheSync();
+      renderFeed();
+      if (USER_KEY) {
+        await services.enqueueDelta?.({ type: "like", id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
+      }
+      const count = await services.getQueueCount?.();
+      els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
+    }
+
+    els.feed.addEventListener("submit", async (e) => {
+      const form = e.target.closest("form[data-comment-form]");
+      if (!form) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - state.lastCommentAt < 900) return;
+      state.lastCommentAt = now;
+
+      const input = form.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+      const id = form.dataset.commentForm;
+      const item = state.items.find((x) => x.id === id);
+      if (!item) return;
+
+      item.comments.push({ id: `c-${now}`, author: authState.getHandle?.() || "@gomo", text, createdAt: now });
+      input.value = "";
+      streamState.setItems?.(state.items);
+      saveCacheSync();
+      renderFeed();
+      if (USER_KEY) {
+        await services.enqueueDelta?.({ type: "comment", id, text, userKey: USER_KEY, at: now }).catch(() => {});
+      }
+      const count = await services.getQueueCount?.();
+      els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
+    });
+
+    els.topFollowBtn.addEventListener("click", async () => {
+      const active = getActiveItem();
+      if (active?.author) await toggleFollowCreator(active.author);
+    });
+
+    els.topLikeBtn.addEventListener("click", async () => {
+      const active = getActiveItem();
+      if (active?.id) await handleLike(active.id);
+    });
+
+    function syncBackdrop() {
+      const anyOverlay =
+        els.userMenu.classList.contains("open") ||
+        els.actionMenu.classList.contains("open") ||
+        els.gomoDrawer.classList.contains("open") ||
+        els.telemetryModal.classList.contains("open");
+      els.backdrop.classList.toggle("open", anyOverlay);
+    }
+
+    function closeMenus() {
+      els.userMenu.classList.remove("open");
+      els.actionMenu.classList.remove("open");
+      els.menuToggle.setAttribute("aria-expanded", "false");
+      els.actionToggle.setAttribute("aria-expanded", "false");
+      syncBackdrop();
+    }
+
+    function closeAllOverlays() {
+      closeMenus();
+      els.gomoDrawer.classList.remove("open");
+      els.gomoBubble.setAttribute("aria-expanded", "false");
+      els.telemetryModal.classList.remove("open");
+      syncBackdrop();
+    }
+
+    els.backdrop.addEventListener("click", closeAllOverlays);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAllOverlays();
+    });
+
+    els.menuToggle.addEventListener("click", () => {
+      const wasOpen = els.userMenu.classList.contains("open");
+      closeMenus();
+      if (!wasOpen) {
+        syncTopbarHeight();
+        els.userMenu.classList.add("open");
+        els.menuToggle.setAttribute("aria-expanded", "true");
+        syncBackdrop();
+      }
+    });
+
+    els.actionToggle.addEventListener("click", () => {
+      const wasOpen = els.actionMenu.classList.contains("open");
+      closeMenus();
+      if (!wasOpen) {
+        syncTopbarHeight();
+        els.actionMenu.classList.add("open");
+        els.actionToggle.setAttribute("aria-expanded", "true");
+        syncBackdrop();
+      }
+    });
+
+    els.toggleRole.addEventListener("click", () => {
+      state.role = state.role === "Student" ? "Professional" : "Student";
+      authState.setActiveRole?.(state.role);
+      els.roleBadgeText.textContent = state.role;
+      saveCacheSync();
+    });
+
+    els.qualitySelect.addEventListener("change", () => {
+      state.quality = els.qualitySelect.value;
+      if (state.quality === "auto") evaluateAdaptiveBitrate();
+      else {
+        els.qualityPill.textContent = `Quality: ${state.quality.toUpperCase()}`;
+        streamState.setBitrate?.(QUALITY_BITRATES[state.quality] ?? null);
+      }
+      saveCacheSync();
+      renderFeed();
+    });
+
+    document.getElementById("refreshCatalogBtn").addEventListener("click", async () => {
+      setSyncStatus("Fetching...", "yellow");
+      const items = await services.fetchAllVideos?.({ preferCache: false }).catch(() => null);
+      if (Array.isArray(items) && items.length) {
+        mergeCatalogItems(items);
+        setSyncStatus(`${items.length} synced`, "green");
+      } else {
+        setSyncStatus("Cache Only", "red");
+      }
+      closeMenus();
+    });
+
+    document.getElementById("toggleSavedFilterBtn").addEventListener("click", () => {
+      state.savedOnly = !state.savedOnly;
+      renderFeed();
+      closeMenus();
+    });
+
+    document.getElementById("reportActiveBtn").addEventListener("click", async () => {
+      const active = getActiveItem();
+      if (active?.id && USER_KEY) {
+        await services.enqueueDelta?.({ type: "report", id: active.id, userKey: USER_KEY, at: Date.now() }).catch(() => {});
+      }
+      setSyncStatus(`Flagged ${active?.id || "item"}`, "yellow");
+      closeMenus();
+    });
+
+    document.getElementById("muteCreatorBtn").addEventListener("click", () => {
+      const active = getActiveItem();
+      if (active?.author) {
+        state.mutedCreators.add(normAuthor(active.author));
+        saveCacheSync();
+        renderFeed();
+      }
+      closeMenus();
+    });
+
+    document.getElementById("debugTelemetryBtn").addEventListener("click", () => {
+      els.telemetryPre.textContent = JSON.stringify(
+        {
+          schemaTables: schemaMod.GOMUTION_SCHEMA?.tables || null,
+          stream: streamState.getSnapshot?.(),
+          quality: state.quality,
+          playbackSpeed: state.playbackSpeed,
+          vaultEncrypted: state.vaultEncrypted,
+          followedCreators: [...state.followedCreators],
+          pinCount: Object.values(state.circuitPins).reduce((a, b) => a + b.length, 0),
+          online: navigator.onLine,
+          items: state.items.length
+        },
+        null,
+        2
+      );
+      closeMenus();
+      els.telemetryModal.classList.add("open");
+      syncBackdrop();
+    });
+
+    document.getElementById("closeTelemetryBtn").addEventListener("click", () => {
+      els.telemetryModal.classList.remove("open");
+      syncBackdrop();
+    });
+
+    els.gomoBubble.addEventListener("click", () => {
+      const willOpen = !els.gomoDrawer.classList.contains("open");
+      closeMenus();
+      els.gomoDrawer.classList.toggle("open", willOpen);
+      els.gomoBubble.setAttribute("aria-expanded", String(willOpen));
+      syncBackdrop();
+    });
+
+    els.gomoAbort.addEventListener("click", async () => {
+      const bridge = await getAiBridge();
+      bridge.abort?.();
+    });
+
+    els.gomoForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = els.gomoPrompt.value.trim();
+      if (!prompt) return;
+      els.gomoPrompt.value = "";
+
+      const userLine = document.createElement("div");
+      userLine.className = "comment-item";
+      userLine.innerHTML = `<span><strong>You:</strong> ${escapeHtml(prompt)}</span>`;
+      els.gomoLog.appendChild(userLine);
+
+      const replyLine = document.createElement("div");
+      replyLine.className = "comment-item";
+      replyLine.textContent = "Gomo: routing query...";
+      els.gomoLog.appendChild(replyLine);
+
+      try {
+        const bridge = await getAiBridge();
+        const reply = await bridge.query(prompt, { userKey: USER_KEY, tab: state.tab });
+        replyLine.innerHTML = `<span><strong>Gomo:</strong> ${escapeHtml(reply || "Received.")}</span>`;
+      } catch (err) {
+        replyLine.innerHTML =
+          err?.name === "AbortError"
+            ? `<span><strong>Gomo:</strong> Request cancelled.</span>`
+            : `<span><strong>Gomo:</strong> Offline/webhook fallback — cached locally.</span>`;
+      }
+    });
+
+    let searchTimer = null;
+    els.searchInput.addEventListener("input", () => {
+      const val = els.searchInput.value;
+      els.searchWrap.classList.toggle("has-query", val.trim().length > 0);
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.query = val;
+        renderFeed();
+      }, 160);
+    });
+
+    els.searchSubmit.addEventListener("click", () => {
+      state.query = els.searchInput.value.trim();
+      renderFeed();
+    });
+
+    loadCacheSync();
+    syncTopbarHeight();
+    els.qualitySelect.value = state.quality;
+    evaluateAdaptiveBitrate();
+    els.roleBadgeText.textContent = state.role;
+    els.userHandle.textContent = authState.getHandle?.() || "@gomo";
+    updateSubscriptionBadge();
+    setTab(state.tab);
+
+    const runBackgroundSync = async () => {
+      await hydrateWatchVault();
+      els.qualitySelect.value = state.quality;
+      els.roleBadgeText.textContent = state.role;
+      evaluateAdaptiveBitrate();
+
+      const online = navigator.onLine;
+      els.netText.textContent = online ? "Online" : "Offline";
+      els.netPill.classList.toggle("offline", !online);
+      setDotColor(els.netDot, online ? "green" : "red");
+      setDotColor(els.brandStatusDot, online ? "green" : "red");
+      syncTelemetry();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      try {
+        services.subscribeFollowedCreators?.((creators) => {
+          state.followedCreators = new Set((creators || []).map(normAuthor));
+          streamState.setFollowedCreators?.([...state.followedCreators]);
+          updateSubscriptionBadge();
+          syncTopFollowButton();
+          if (state.tab === "following") renderFeed();
+        });
+
+        services.subscribeFeedMetrics?.((liveMetrics = {}, fullItems = []) => {
+          mergeCatalogItems(fullItems, liveMetrics);
+        });
+
+        if (online) {
+          setSyncStatus("Syncing", "yellow");
+          const [allVideos] = await Promise.all([
+            services.fetchAllVideos?.({ preferCache: true }).catch(() => null),
+            manifest.flushOfflineQueue?.().catch(() => null)
+          ]);
+          if (Array.isArray(allVideos) && allVideos.length) {
+            mergeCatalogItems(allVideos);
+          }
+          setSyncStatus(`${state.items.length} ready`, "green");
+        } else {
+          setSyncStatus("Offline Cache", "red");
+        }
+
+        const count = await services.getQueueCount?.();
+        els.queuePill.textContent = `Queue: ${Number(count || 0)}`;
+      } catch {
+        setSyncStatus("Cache Only", "red");
+      }
+    };
+
+    window.addEventListener("online", runBackgroundSync);
+    window.addEventListener("offline", runBackgroundSync);
+    window.addEventListener("resize", () => {
+      syncTopbarHeight();
+      positionIndicator();
+    });
+    window.addEventListener("pagehide", () => void saveWatchVault());
+    navigator.connection?.addEventListener?.("change", evaluateAdaptiveBitrate);
+    els.tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+
+    queueMicrotask(runBackgroundSync);
+  </script>
+</body>
+</html>
