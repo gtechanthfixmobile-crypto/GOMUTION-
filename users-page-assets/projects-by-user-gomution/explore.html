@@ -1,1 +1,109 @@
-JBL
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/167.png" />
+  <title>GOMUTION — Explore Projects &amp; Rooms</title>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #0e1627; --card: #131f36;
+      --border: rgba(148, 163, 184, 0.16); --cyan: #22d3ee; --text: #f8fafc; --muted: #94a3b8;
+    }
+    html[data-theme="light"] {
+      --bg: #e9eff7; --surface: #ffffff; --card: #f8fafc;
+      --border: rgba(15, 23, 42, 0.14); --cyan: #0284c7; --text: #0f172a; --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+    .nav a, .nav button {
+      text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 18px 16px; display: grid; gap: 14px; }
+    .search { width: 100%; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .tile h2 { font-size: 0.98rem; color: var(--cyan); }
+    .tile p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .tile a {
+      margin-top: auto; align-self: flex-start; text-decoration: none; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 10px; background: rgba(34, 211, 238, 0.14); color: var(--cyan);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img id="exploreLogo" src="../../assets/Gallery/gomution-logo.jpg" alt="GOMUTION" />
+      <span>GOMUTION Explore</span>
+    </div>
+    <nav class="nav">
+      <a href="./chat-users.html">Chats</a>
+      <a href="./GOMUTION-ai.html">GOMUTION AI</a>
+      <a href="./terms&&condition.html">Terms</a>
+      <button id="themeBtn" type="button">Theme</button>
+    </nav>
+  </header>
+
+  <main>
+    <input class="search" id="searchBox" type="search" placeholder="Filter hubs, AI surfaces, telemetry..." />
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script src="./schema.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const items = [
+        { title: "User Chat Interface", desc: "WhatsApp-style rooms, direct threads, and quick launch into GOMUTION AI.", href: "./chat-users.html", tag: "chat" },
+        { title: "GOMUTION AI Live", desc: "Dedicated voice & prompt workspace with Groq bridge and speech controls.", href: "./GOMUTION-ai.html", tag: "ai" },
+        { title: "Terms & Conditions", desc: "Acceptable use rules, safety policy version, and live-mode handoff notice.", href: "./terms&&condition.html", tag: "policy" }
+      ];
+
+      const grid = document.getElementById("grid");
+      const search = document.getElementById("searchBox");
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        grid.innerHTML = "";
+        items
+          .filter((it) => !q || `${it.title} ${it.desc} ${it.tag}`.toLowerCase().includes(q))
+          .forEach((it) => {
+            const card = document.createElement("article");
+            card.className = "tile";
+            const h2 = document.createElement("h2");
+            h2.textContent = it.title;
+            const p = document.createElement("p");
+            p.textContent = it.desc;
+            const a = document.createElement("a");
+            a.href = it.href;
+            a.textContent = "Open";
+            card.append(h2, p, a);
+            grid.appendChild(card);
+          });
+      }
+
+      search.addEventListener("input", render);
+      render();
+
+      const theme = localStorage.getItem("gomution_idx_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("gomution_idx_theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>
