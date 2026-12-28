@@ -1,8 +1,8 @@
-// firebase.config.js
+// functions/FIREBASE_CONFIG.JS
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 import { getDatabase } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
-const FIREBASE_ENV_KEY = "GOMUTION_FIREBASE_CONFIG";
+const FIREBASE_ENV_KEY = "FIREBASE_CONFIG";
 
 function parseFirebaseEnvConfig(envSource) {
   const raw =
