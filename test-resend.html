@@ -13,7 +13,7 @@
       padding: 20px 14px;
     }
     .card {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -43,6 +43,37 @@
     }
     .btn-check { background: #e2e8f0; color: #0f172a; }
     .btn-send { background: #0284c7; color: #ffffff; }
+    .preview-box {
+      background: #070b14;
+      color: #f8fafc;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .preview-head {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #0b1324, #10233f);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .preview-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      background: #0f172a;
+      flex-shrink: 0;
+    }
+    .preview-body {
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .preview-body h2 { font-size: 1rem; }
+    .preview-body p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; white-space: pre-wrap; }
     .banner {
       display: none;
       padding: 9px 12px;
@@ -50,18 +81,8 @@
       font-size: 0.82rem;
       font-weight: 700;
     }
-    .banner.error {
-      display: block;
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fca5a5;
-    }
-    .banner.ok {
-      display: block;
-      background: #f0fdf4;
-      color: #15803d;
-      border: 1px solid #86efac;
-    }
+    .banner.error { display: block; background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; }
+    .banner.ok { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
     pre {
       background: #0f172a;
       color: #e2e8f0;
@@ -74,32 +95,25 @@
       min-height: 70px;
       border: 2px solid transparent;
     }
-    pre.error {
-      color: #ff5a5f;
-      border-color: #dc2626;
-      background: #1f0a0d;
-    }
-    pre.ok {
-      color: #86efac;
-      border-color: #16a34a;
-    }
+    pre.error { color: #ff5a5f; border-color: #dc2626; background: #1f0a0d; }
+    pre.ok { color: #86efac; border-color: #16a34a; }
   </style>
 </head>
 <body>
   <main class="card">
     <h1>GOMUTION — Cloudflare Resend Test</h1>
     <p style="font-size:0.84rem;color:#475569;">
-      Tests <code>RESEND_CONFIG</code> via <code>/api/test-resend</code> without exposing your key in the browser.
+      Inbox sender avatars (like Gmail's <code>G</code>) are controlled by the mail provider, not <code>From:</code> headers—this embeds your GOMUTION logo inside the email body and previews it below.
     </p>
 
     <label>
       Recipient Email (to)
-      <input id="toEmail" type="email" placeholder="you@example.com" required />
+      <input id="toEmail" type="email" value="quantum.kinetic.eng@gmail.com" required />
     </label>
 
     <label>
       From Address (optional)
-      <input id="fromEmail" type="text" placeholder="GOMUTION &lt;onboarding@resend.dev&gt;" />
+      <input id="fromEmail" type="text" value="GOMUTION &lt;onboarding@resend.dev&gt;" />
     </label>
 
     <label>
@@ -117,6 +131,20 @@
       <button type="button" class="btn-send" id="sendBtn">2. Send Test Email</button>
     </div>
 
+    <div class="preview-box" aria-label="Email Preview">
+      <div class="preview-head">
+        <img id="previewLogo" class="preview-logo" src="/assets/Gallery/gomution-logo.jpg" alt="GOMUTION Logo" />
+        <div>
+          <div style="font-weight:800;font-size:0.9rem;color:#22d3ee;">GOMUTION</div>
+          <div id="previewFrom" style="font-size:0.75rem;color:#94a3b8;">GOMUTION &lt;onboarding@resend.dev&gt;</div>
+        </div>
+      </div>
+      <div class="preview-body">
+        <h2 id="previewSubject">GOMUTION Resend Test</h2>
+        <p id="previewMessage">Test email sent via Cloudflare Pages RESEND_CONFIG.</p>
+      </div>
+    </div>
+
     <div id="banner" class="banner" role="alert"></div>
     <pre id="output">Click "Check Env Var" first to verify RESEND_CONFIG is detected...</pre>
   </main>
@@ -126,6 +154,29 @@
       "use strict";
       const out = document.getElementById("output");
       const banner = document.getElementById("banner");
+      const fromInput = document.getElementById("fromEmail");
+      const subjectInput = document.getElementById("subject");
+      const messageInput = document.getElementById("message");
+      const previewLogo = document.getElementById("previewLogo");
+
+      previewLogo.addEventListener("error", () => {
+        if (!previewLogo.dataset.fb) {
+          previewLogo.dataset.fb = "1";
+          previewLogo.src = "/assets/Gallery/gomution-ai-brand-logo.jpg";
+        }
+      });
+
+      function syncPreview() {
+        document.getElementById("previewFrom").textContent =
+          fromInput.value.trim() || "GOMUTION <onboarding@resend.dev>";
+        document.getElementById("previewSubject").textContent =
+          subjectInput.value.trim() || "GOMUTION Resend Test";
+        document.getElementById("previewMessage").textContent =
+          messageInput.value.trim() || "Hello from GOMUTION.";
+      }
+
+      [fromInput, subjectInput, messageInput].forEach((el) => el.addEventListener("input", syncPreview));
+      syncPreview();
 
       function showResult(payload, forceError) {
         const isError = Boolean(forceError || !payload || payload.ok === false);
@@ -157,9 +208,9 @@
 
       document.getElementById("sendBtn").addEventListener("click", async () => {
         const to = document.getElementById("toEmail").value.trim();
-        const from = document.getElementById("fromEmail").value.trim();
-        const subject = document.getElementById("subject").value.trim();
-        const message = document.getElementById("message").value.trim();
+        const from = fromInput.value.trim();
+        const subject = subjectInput.value.trim();
+        const message = messageInput.value.trim();
 
         if (!to) {
           showResult({ ok: false, error: "Please enter a recipient email first." }, true);
