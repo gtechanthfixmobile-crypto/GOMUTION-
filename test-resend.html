@@ -43,6 +43,25 @@
     }
     .btn-check { background: #e2e8f0; color: #0f172a; }
     .btn-send { background: #0284c7; color: #ffffff; }
+    .banner {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .banner.error {
+      display: block;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+    }
+    .banner.ok {
+      display: block;
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
     pre {
       background: #0f172a;
       color: #e2e8f0;
@@ -53,6 +72,16 @@
       white-space: pre-wrap;
       word-break: break-word;
       min-height: 70px;
+      border: 2px solid transparent;
+    }
+    pre.error {
+      color: #ff5a5f;
+      border-color: #dc2626;
+      background: #1f0a0d;
+    }
+    pre.ok {
+      color: #86efac;
+      border-color: #16a34a;
     }
   </style>
 </head>
@@ -88,6 +117,7 @@
       <button type="button" class="btn-send" id="sendBtn">2. Send Test Email</button>
     </div>
 
+    <div id="banner" class="banner" role="alert"></div>
     <pre id="output">Click "Check Env Var" first to verify RESEND_CONFIG is detected...</pre>
   </main>
 
@@ -95,15 +125,33 @@
     (function () {
       "use strict";
       const out = document.getElementById("output");
+      const banner = document.getElementById("banner");
+
+      function showResult(payload, forceError) {
+        const isError = Boolean(forceError || !payload || payload.ok === false);
+        out.classList.toggle("error", isError);
+        out.classList.toggle("ok", !isError);
+        banner.className = "banner " + (isError ? "error" : "ok");
+        if (isError) {
+          banner.textContent = "ERROR: " + (payload?.error || payload?.warning || "Check failed.");
+        } else {
+          banner.textContent = payload?.warning
+            ? "WARNING: " + payload.warning
+            : "OK: RESEND_CONFIG check/request succeeded.";
+        }
+        out.textContent = JSON.stringify(payload, null, 2);
+      }
 
       document.getElementById("checkBtn").addEventListener("click", async () => {
+        banner.className = "banner";
+        out.className = "";
         out.textContent = "Checking /api/test-resend...";
         try {
           const res = await fetch("/api/test-resend", { method: "GET" });
           const data = await res.json();
-          out.textContent = JSON.stringify(data, null, 2);
+          showResult(data, !res.ok);
         } catch (err) {
-          out.textContent = "Error: " + String(err);
+          showResult({ ok: false, error: String(err) }, true);
         }
       });
 
@@ -114,10 +162,12 @@
         const message = document.getElementById("message").value.trim();
 
         if (!to) {
-          out.textContent = "Please enter a recipient email first.";
+          showResult({ ok: false, error: "Please enter a recipient email first." }, true);
           return;
         }
 
+        banner.className = "banner";
+        out.className = "";
         out.textContent = "Sending test email...";
         try {
           const res = await fetch("/api/test-resend", {
@@ -126,9 +176,9 @@
             body: JSON.stringify({ to, from: from || undefined, subject, message })
           });
           const data = await res.json();
-          out.textContent = JSON.stringify(data, null, 2);
+          showResult(data, !res.ok);
         } catch (err) {
-          out.textContent = "Error: " + String(err);
+          showResult({ ok: false, error: String(err) }, true);
         }
       });
     })();
