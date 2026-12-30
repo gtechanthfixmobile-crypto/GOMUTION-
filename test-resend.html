@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOMUTION — Resend Config Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 20px 14px;
+    }
+    .card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+    h1 { font-size: 1.15rem; }
+    label { display: grid; gap: 5px; font-size: 0.84rem; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-check { background: #e2e8f0; color: #0f172a; }
+    .btn-send { background: #0284c7; color: #ffffff; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 70px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>GOMUTION — Cloudflare Resend Test</h1>
+    <p style="font-size:0.84rem;color:#475569;">
+      Tests <code>RESEND_CONFIG</code> via <code>/api/test-resend</code> without exposing your key in the browser.
+    </p>
+
+    <label>
+      Recipient Email (to)
+      <input id="toEmail" type="email" placeholder="you@example.com" required />
+    </label>
+
+    <label>
+      From Address (optional)
+      <input id="fromEmail" type="text" placeholder="GOMUTION <onboarding@resend.dev>" />
+    </label>
+
+    <label>
+      Subject
+      <input id="subject" type="text" value="GOMUTION Resend Test" />
+    </label>
+
+    <label>
+      Message
+      <textarea id="message" rows="3">Test email sent via Cloudflare Pages RESEND_CONFIG.</textarea>
+    </label>
+
+    <div class="row">
+      <button type="button" class="btn-check" id="checkBtn">1. Check Env Var</button>
+      <button type="button" class="btn-send" id="sendBtn">2. Send Test Email</button>
+    </div>
+
+    <pre id="output">Click "Check Env Var" first to verify RESEND_CONFIG is detected...</pre>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      const out = document.getElementById("output");
+
+      document.getElementById("checkBtn").addEventListener("click", async () => {
+        out.textContent = "Checking /api/test-resend...";
+        try {
+          const res = await fetch("/api/test-resend", { method: "GET" });
+          const data = await res.json();
+          out.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          out.textContent = "Error: " + String(err);
+        }
+      });
+
+      document.getElementById("sendBtn").addEventListener("click", async () => {
+        const to = document.getElementById("toEmail").value.trim();
+        const from = document.getElementById("fromEmail").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!to) {
+          out.textContent = "Please enter a recipient email first.";
+          return;
+        }
+
+        out.textContent = "Sending test email...";
+        try {
+          const res = await fetch("/api/test-resend", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ to, from: from || undefined, subject, message })
+          });
+          const data = await res.json();
+          out.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          out.textContent = "Error: " + String(err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
