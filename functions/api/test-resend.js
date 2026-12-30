@@ -4,6 +4,18 @@ function escapeHtml(value) {
   );
 }
 
+function resolveResendEnv(env) {
+  const e = env || {};
+  if (e.RESEND_CONFIG) {
+    return { raw: e.RESEND_CONFIG, matchedKey: "RESEND_CONFIG", hasSpaceWarning: false };
+  }
+  const spaceKey = Object.keys(e).find((k) => k.replace(/\s+/g, "").toUpperCase() === "RESEND_CONFIG");
+  if (spaceKey && e[spaceKey]) {
+    return { raw: e[spaceKey], matchedKey: spaceKey, hasSpaceWarning: true };
+  }
+  return { raw: "", matchedKey: null, hasSpaceWarning: false };
+}
+
 function parseResendConfig(rawConfig) {
   if (!rawConfig) {
     return { apiKey: "", defaultFrom: "GOMUTION <onboarding@resend.dev>", format: "missing" };
@@ -40,13 +52,18 @@ function jsonResponse(data, status = 200) {
 
 export async function onRequestGet(context) {
   const env = context.env || {};
-  const raw = env.RESEND_CONFIG;
+  const { raw, matchedKey, hasSpaceWarning } = resolveResendEnv(env);
   const detectedKeys = Object.keys(env).filter((k) => /resend|mail|email/i.test(k));
 
   return jsonResponse(
     {
       ok: Boolean(raw),
       envVar: "RESEND_CONFIG",
+      matchedKey,
+      hasSpaceWarning,
+      warning: hasSpaceWarning
+        ? `Found "${matchedKey}" with a space. Rename it to RESEND_CONFIG in Cloudflare Pages.`
+        : null,
       configured: Boolean(raw),
       format: raw ? (String(raw).trim().startsWith("{") ? "json" : "string") : "missing",
       detectedRelatedEnvKeys: detectedKeys
@@ -59,7 +76,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   try {
-    const rawConfig = env?.RESEND_CONFIG;
+    const { raw: rawConfig, matchedKey, hasSpaceWarning } = resolveResendEnv(env);
     if (!rawConfig) {
       return jsonResponse(
         {
@@ -76,8 +93,9 @@ export async function onRequestPost(context) {
       return jsonResponse(
         {
           ok: false,
+          matchedKey,
           format,
-          error: "RESEND_CONFIG was found, but no API key value could be read."
+          error: `${matchedKey} was found, but no API key value could be read.`
         },
         500
       );
@@ -117,6 +135,8 @@ export async function onRequestPost(context) {
         ok: resendRes.ok,
         status: resendRes.status,
         envKeyDetected: true,
+        matchedKey,
+        hasSpaceWarning,
         format,
         keyPreview: apiKey.slice(0, 6) + "..." + apiKey.slice(-3),
         resendResponse: data
