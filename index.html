@@ -23,10 +23,10 @@
     content="Discover original projects, creator spotlights, and a welcoming space built for everyday makers."
   />
   <meta property="og:url" content="https://gomution.pages.dev/" />
-  <meta property="og:image" content="https://gomution.pages.dev/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
-  <link rel="icon" type="image/png" href="/uploaded_asset/gallery/IMG_20261213_005206_467.png" />
-  <link rel="stylesheet" href="/users_page_assets/All_css/global.css" />
-  <script src="/users_page_assets/All_js/core.js"></script>
+  <meta property="og:image" content="https://gomution.pages.dev/assets/Gallery/gomution-logo.jpg" />
+  <link rel="icon" type="image/png" href="/167.png" />
+  <link rel="stylesheet" href="/users-page-assets/All_css/global.css" onerror="this.remove()" />
+  <script src="/users-page-assets/All_js/core.js" onerror="window.__gomutionCoreMissing=true"></script>
 
   <style>
     :root {
@@ -118,7 +118,6 @@
     }
     .reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
 
-    /* Background Stage */
     .bg-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
     .bg-video { width: 100%; height: 100%; object-fit: cover; opacity: 0.22; filter: saturate(1.15) contrast(1.06) brightness(0.72); }
     #ambientParticles { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
@@ -132,7 +131,6 @@
       animation: auraDrift 16s ease-in-out infinite;
     }
 
-    /* Header */
     .idx-header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(16px); background: rgba(5, 7, 14, 0.88); border-bottom: 1px solid var(--idx-border); }
     .scroll-progress-bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%; background: var(--idx-gradient-btn); transition: width 0.08s linear; }
     .idx-header-inner { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -175,7 +173,6 @@
     .maintenance-banner { display: none; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.48); border-radius: var(--idx-radius); padding: 14px 18px; color: #fecaca; font-size: 0.9rem; }
     .maintenance-banner.visible { display: block; }
 
-    /* Main Content */
     .idx-main { position: relative; z-index: 5; flex: 1 0 auto; max-width: 1040px; width: 100%; margin: 0 auto; padding: 36px 20px 88px; display: flex; flex-direction: column; gap: 52px; }
     .open-hero { padding: 20px 0 38px; border-bottom: 1px solid var(--idx-border); }
     .eyebrow-line { display: inline-flex; align-items: center; gap: 9px; font-size: 0.82rem; font-weight: 750; color: #93c5fd; background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(59, 130, 246, 0.28); padding: 4px 14px; border-radius: 999px; margin-bottom: 16px; }
@@ -188,7 +185,6 @@
     .session-status-line { font-size: 0.84rem; color: var(--idx-muted); }
     .session-status-line strong { color: #60a5fa; }
 
-    /* Trust Row */
     .open-trust-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
     .trust-item { border-left: 3px solid var(--idx-blue-bright); padding: 12px 16px; background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), transparent); border-radius: 0 12px 12px 0; }
     .trust-item:nth-child(2) { border-left-color: var(--idx-red); background: linear-gradient(90deg, rgba(239, 68, 68, 0.08), transparent); }
@@ -197,14 +193,12 @@
     .trust-label { font-size: 0.94rem; font-weight: 800; margin-bottom: 4px; }
     .trust-text { font-size: 0.88rem; color: var(--idx-secondary); }
 
-    /* Sponsors */
     .sponsors-section { padding: 18px 20px; border-radius: var(--idx-radius); background: rgba(11, 16, 29, 0.82); border: 1px solid var(--idx-border); display: grid; gap: 14px; }
     .sponsors-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: var(--idx-muted); }
     .sponsors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     .sponsor-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 12px; border-radius: 12px; background: rgba(18, 26, 46, 0.85); border: 1px solid var(--idx-border); text-decoration: none; color: var(--idx-text); font-size: 0.82rem; font-weight: 800; animation: sponsorScale 4.8s ease-in-out infinite; }
     .sponsor-badge img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
 
-    /* Spotlights */
     .open-section-head { margin-bottom: 20px; max-width: 74ch; }
     .open-section-head h2 { font-size: clamp(1.38rem, 2.9vw, 1.9rem); font-weight: 850; margin-bottom: 10px; }
     .open-section-head p { font-size: 0.96rem; color: var(--idx-secondary); }
@@ -225,7 +219,6 @@
     .spotlight-link { margin-top: 6px; font-size: 0.83rem; font-weight: 800; color: #f87171; text-decoration: none; }
     .spotlight-empty { padding: 24px; border-radius: var(--idx-radius); border: 1px dashed var(--idx-border); background: rgba(11, 16, 29, 0.6); color: var(--idx-muted); font-size: 0.88rem; }
 
-    /* Story & Journey */
     .deep-story-list { display: flex; flex-direction: column; gap: 22px; }
     .deep-story-item { padding: 8px 0 8px 20px; border-left: 3px solid var(--idx-blue-bright); }
     .deep-story-item:nth-child(even) { border-left-color: var(--idx-red); }
@@ -254,7 +247,6 @@
     .highlight-point span { font-size: 0.83rem; color: var(--idx-muted); }
     .narrative-advance-link { margin-top: 18px; display: inline-flex; font-size: 0.86rem; font-weight: 800; color: #f87171; cursor: pointer; }
 
-    /* Ending Welcome */
     .ending-welcome-stage { padding: 46px 0 32px; border-top: 1px solid var(--idx-border); display: flex; justify-content: center; text-align: center; }
     .welcome-motion-frame { width: min(94vw, 760px); min-height: 320px; padding: 34px 36px; border-radius: 22px; background: rgba(11, 16, 29, 0.72); border: 1px solid var(--idx-border); box-shadow: var(--idx-shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.45s ease; }
     .welcome-motion-frame.anim-fade-out { opacity: 0; }
@@ -262,7 +254,6 @@
     .welcome-motion-frame h2 { font-size: clamp(1.35rem, 2.8vw, 1.78rem); font-weight: 900; margin-bottom: 14px; max-width: 34ch; }
     .welcome-paragraphs { display: flex; flex-direction: column; gap: 12px; max-width: 64ch; color: var(--idx-secondary); }
 
-    /* Overlays & Footer */
     .cookie-banner { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: min(92vw, 600px); z-index: 60; background: rgba(11, 16, 29, 0.96); border: 1px solid var(--idx-border-glow); border-radius: 16px; padding: 18px 20px; display: none; flex-direction: column; gap: 10px; }
     .cookie-banner.visible { display: flex; }
     .cookie-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
@@ -328,7 +319,7 @@
       </div>
 
       <blockquote class="creator-quote">
-        “The real purpose of art is to move us. It's the ultimate connector. It's a way to feel something beyond our own small, lonely lives.”
+        “I just want to know why. I feel like we should keep this kind of thing private between us for now.”
       </blockquote>
 
       <div class="hero-bar">
@@ -520,8 +511,8 @@
       <div>&copy; <span id="idxYear">2026</span> GOMUTION. All rights reserved.</div>
       <div class="footer-links">
         <button type="button" id="sharePlatformBtn">Share GOMUTION</button>
-        <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html">Terms &amp; Conditions</a>
-        <a href="/users_page_assets/All_terms&conditions&%20feedback/terms.html#feedbackHeading">Feedback</a>
+        <a href="/users-page-assets/projects-by-user-gomution/terms&&condition.html">Terms &amp; Conditions</a>
+        <a href="/users-page-assets/projects-by-user-gomution/chat-users.html">Chats</a>
       </div>
     </div>
   </footer>
@@ -531,11 +522,13 @@
       "use strict";
 
       const DEFAULT_IMAGE = "/assets/Gallery/gomution-logo.jpg";
-      const FALLBACK_IMAGE = "/uploaded_asset/gallery/IMG_20261213_005206_467.png";
+      const FALLBACK_IMAGE = "/167.png";
       const AUTH_SIGNUP_URL = "/users-page-assets/authentication/siginUP.html";
       const AUTH_SIGNIN_URL = "/users-page-assets/authentication/siginIN.html";
-      const STREAM_PAGE_URL = "/users_page_assets/stream/feed-stream.html";
-      const STUDIO_PAGE_URL = "/users_page_assets/stream/studio.html";
+      const CHAT_PAGE_URL = "/users-page-assets/projects-by-user-gomution/chat-users.html";
+      const AI_PAGE_URL = "/users-page-assets/projects-by-user-gomution/GOMUTION-ai.html";
+      const STREAM_PAGE_URL = "/users-page-assets/stream/feed-stream.html";
+      const STUDIO_PAGE_URL = "/users-page-assets/stream/studio.html";
       const FALLBACK_RTDB_URL = "https://g-tech-anthoflock-security-web-default-rtdb.firebaseio.com";
       const LOCAL_CONTROLS_KEY = "gomution_page_controls_v1";
       const LOCAL_SPOTLIGHTS_KEY = "gomution_live_spotlights_v1";
@@ -592,10 +585,9 @@
         if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) return isSafeUrl(val) ? val : fallbackUrl;
         const stripped = val.replace(/^\.?\//, "").split("?")[0];
         if (stripped === "index.html") return "/index.html";
-        if (stripped === "GOMUTION-ai.html" || stripped === "gomoai.html") {
-          return "/users-page-assets/projects-by-user-gomution/GOMUTION-ai.html";
-        }
-        if (["feed-stream.html", "studio.html"].includes(stripped)) return `/users_page_assets/stream/${stripped}`;
+        if (stripped === "chat-users.html") return CHAT_PAGE_URL;
+        if (stripped === "GOMUTION-ai.html" || stripped === "gomoai.html") return AI_PAGE_URL;
+        if (["feed-stream.html", "studio.html"].includes(stripped)) return `/users-page-assets/stream/${stripped}`;
         if (["siginIN.html", "siginUP.html"].includes(stripped)) return `/users-page-assets/authentication/${stripped}`;
         return isSafeUrl(val) ? val : fallbackUrl;
       }
@@ -815,9 +807,9 @@
           return;
         }
         const handle = String(session.uniqueHandle || session.handle || "creator").replace(/^@+/, "");
-        const target = session.developerVerified ? STUDIO_PAGE_URL : STREAM_PAGE_URL;
-        if (headerCta) { headerCta.textContent = "Open Feed"; headerCta.setAttribute("href", target); }
-        if (heroCta) { heroCta.textContent = session.developerVerified ? "Open Studio Feed" : "Continue to Feed"; heroCta.setAttribute("href", target); }
+        const target = session.developerVerified ? STUDIO_PAGE_URL : CHAT_PAGE_URL;
+        if (headerCta) { headerCta.textContent = "Open Chats"; headerCta.setAttribute("href", target); }
+        if (heroCta) { heroCta.textContent = session.developerVerified ? "Open Studio Feed" : "Continue to Chats"; heroCta.setAttribute("href", target); }
         statusEl.innerHTML = `Signed in as <strong>@${escapeHtml(handle)}</strong>`;
       }
 
