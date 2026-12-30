@@ -138,7 +138,7 @@
     .idx-brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(59, 130, 246, 0.55); animation: floatSoft 4.5s ease-in-out infinite; }
     .header-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .theme-toggle-btn, .ghost-nav-link {
+    .theme-toggle-btn {
       background: rgba(11, 16, 29, 0.85);
       color: var(--idx-secondary);
       border: 1px solid var(--idx-border);
@@ -146,10 +146,39 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      text-decoration: none;
       cursor: pointer;
     }
-    .theme-toggle-btn:hover, .ghost-nav-link:hover { border-color: var(--idx-red); color: #fff; }
+    .theme-toggle-btn:hover { border-color: var(--idx-red); color: #fff; }
+
+    /* Auth Segmented Toggle (Sign In / Sign Up) */
+    .auth-toggle-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(11, 16, 29, 0.92);
+      border: 1px solid var(--idx-border);
+      gap: 2px;
+    }
+    .auth-toggle-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--idx-secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .auth-toggle-btn[aria-pressed="true"] {
+      background: var(--idx-gradient-btn);
+      background-size: 180% 180%;
+      animation: gradientShift 5s ease infinite;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
 
     .signup-cta {
       display: inline-flex;
@@ -283,8 +312,10 @@
       </a>
       <div class="header-actions">
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn">Contrast</button>
-        <a class="ghost-nav-link" href="/users-page-assets/authentication/siginIN.html" id="headerSignInLink">Sign In</a>
-        <a class="signup-cta" href="/users-page-assets/authentication/siginUP.html" id="headerSignUpCta">Sign Up</a>
+        <div class="auth-toggle-group" id="authModeToggle" role="group" aria-label="Authentication mode">
+          <button type="button" class="auth-toggle-btn" id="toggleSignInBtn" aria-pressed="false">Sign In</button>
+          <button type="button" class="auth-toggle-btn" id="toggleSignUpBtn" aria-pressed="true">Sign Up</button>
+        </div>
       </div>
     </div>
     <div class="global-notice-bar" id="globalNoticeBar" role="status" aria-live="polite"></div>
@@ -511,7 +542,6 @@
       <div class="footer-links">
         <button type="button" id="sharePlatformBtn">Share GOMUTION</button>
         <a href="/users-page-assets/projects-by-user-gomution/terms&&condition.html">Terms &amp; Conditions</a>
-        <a href="/users-page-assets/projects-by-user-gomution/chat-users.html">Chats</a>
       </div>
     </div>
   </footer>
@@ -609,6 +639,24 @@
         }
       }
 
+      function initAuthToggle() {
+        const signInBtn = document.getElementById("toggleSignInBtn");
+        const signUpBtn = document.getElementById("toggleSignUpBtn");
+        if (!signInBtn || !signUpBtn) return;
+
+        const setMode = (mode, navigate = false) => {
+          const isSignIn = mode === "signin";
+          signInBtn.setAttribute("aria-pressed", isSignIn ? "true" : "false");
+          signUpBtn.setAttribute("aria-pressed", isSignIn ? "false" : "true");
+          if (navigate) {
+            window.location.href = isSignIn ? AUTH_SIGNIN_URL : AUTH_SIGNUP_URL;
+          }
+        };
+
+        signInBtn.addEventListener("click", () => setMode("signin", true));
+        signUpBtn.addEventListener("click", () => setMode("signup", true));
+      }
+
       function initHeaderAndScroll() {
         const yearEl = document.getElementById("idxYear");
         if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
@@ -628,6 +676,8 @@
           try { localStorage.setItem("gomution_idx_theme", next); } catch (_e) {}
           showToast(next === "midnight" ? "Midnight Slate contrast on" : "Deep Black theme on");
         });
+
+        initAuthToggle();
 
         const bar = document.getElementById("scrollProgressBar");
         const topBtn = document.getElementById("backToTopBtn");
@@ -787,8 +837,8 @@
 
       async function verifySession() {
         const statusEl = document.getElementById("sessionHandshakeStatus");
-        const headerCta = document.getElementById("headerSignUpCta");
         const heroCta = document.getElementById("heroSignUpCta");
+        const toggleGroup = document.getElementById("authModeToggle");
         if (!statusEl) return;
 
         let session = null;
@@ -807,8 +857,13 @@
         }
         const handle = String(session.uniqueHandle || session.handle || "creator").replace(/^@+/, "");
         const target = session.developerVerified ? STUDIO_PAGE_URL : CHAT_PAGE_URL;
-        if (headerCta) { headerCta.textContent = "Open Chats"; headerCta.setAttribute("href", target); }
-        if (heroCta) { heroCta.textContent = session.developerVerified ? "Open Studio Feed" : "Continue to Chats"; heroCta.setAttribute("href", target); }
+        if (heroCta) {
+          heroCta.textContent = session.developerVerified ? "Open Studio Feed" : "Continue to Workspace";
+          heroCta.setAttribute("href", target);
+        }
+        if (toggleGroup) {
+          toggleGroup.innerHTML = `<a class="signup-cta" href="${target}">Open Workspace</a>`;
+        }
         statusEl.innerHTML = `Signed in as <strong>@${escapeHtml(handle)}</strong>`;
       }
 
