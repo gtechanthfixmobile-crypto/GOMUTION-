@@ -19,7 +19,6 @@ export async function onRequestPost(context) {
       );
     }
 
-    // Support either a raw API key string OR a JSON string in RESEND_CONFIG
     let apiKey = "";
     let defaultFrom = "GOMUTION <onboarding@resend.dev>";
 
@@ -48,6 +47,10 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: "Please provide a recipient email ('to')." }, 400);
     }
 
+    const escapedMessage = message.replace(/[&<>"']/g, (ch) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
+    );
+
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -60,7 +63,7 @@ export async function onRequestPost(context) {
         subject,
         html: `<div style="font-family:sans-serif;padding:12px;">
                  <h2>GOMUTION Resend Test</h2>
-                 <p>${message.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]))}</p>
+                 <p>${escapedMessage}</p>
                </div>`
       })
     });
@@ -82,7 +85,6 @@ export async function onRequestPost(context) {
   }
 }
 
-// Quick GET check to verify RESEND_CONFIG is visible to Cloudflare without sending an email
 export async function onRequestGet(context) {
   const { env } = context;
   const raw = env.RESEND_CONFIG;
