@@ -1,38 +1,84 @@
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
+  );
+}
+
+function parseResendConfig(rawConfig) {
+  if (!rawConfig) {
+    return { apiKey: "", defaultFrom: "GOMUTION <onboarding@resend.dev>", format: "missing" };
+  }
+
+  const trimmed = String(rawConfig).trim();
+  if (trimmed.startsWith("{")) {
+    const parsed = JSON.parse(trimmed);
+    const apiKey = String(
+      parsed.apiKey || parsed.api_key || parsed.RESEND_API_KEY || parsed.key || ""
+    ).trim();
+    const defaultFrom = String(
+      parsed.from || parsed.defaultFrom || "GOMUTION <onboarding@resend.dev>"
+    ).trim();
+    return { apiKey, defaultFrom, format: "json" };
+  }
+
+  return {
+    apiKey: trimmed,
+    defaultFrom: "GOMUTION <onboarding@resend.dev>",
+    format: "string"
+  };
+}
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    }
+  });
+}
+
+export async function onRequestGet(context) {
+  const env = context.env || {};
+  const raw = env.RESEND_CONFIG;
+  const detectedKeys = Object.keys(env).filter((k) => /resend|mail|email/i.test(k));
+
+  return jsonResponse(
+    {
+      ok: Boolean(raw),
+      envVar: "RESEND_CONFIG",
+      configured: Boolean(raw),
+      format: raw ? (String(raw).trim().startsWith("{") ? "json" : "string") : "missing",
+      detectedRelatedEnvKeys: detectedKeys
+    },
+    raw ? 200 : 500
+  );
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const json = (data, status = 200) =>
-    new Response(JSON.stringify(data, null, 2), {
-      status,
-      headers: { "Content-Type": "application/json" }
-    });
-
   try {
-    const rawConfig = env.RESEND_CONFIG;
+    const rawConfig = env?.RESEND_CONFIG;
     if (!rawConfig) {
-      return json(
+      return jsonResponse(
         {
           ok: false,
-          error: "Missing environment variable: RESEND_CONFIG is not set in Cloudflare Pages."
+          error: "Missing environment variable: RESEND_CONFIG is not set in Cloudflare Pages.",
+          detectedRelatedEnvKeys: Object.keys(env || {}).filter((k) => /resend|mail|email/i.test(k))
         },
         500
       );
     }
 
-    let apiKey = "";
-    let defaultFrom = "GOMUTION <onboarding@resend.dev>";
-
-    if (typeof rawConfig === "string" && rawConfig.trim().startsWith("{")) {
-      const parsed = JSON.parse(rawConfig);
-      apiKey = parsed.apiKey || parsed.api_key || parsed.RESEND_API_KEY || "";
-      if (parsed.from) defaultFrom = parsed.from;
-    } else {
-      apiKey = String(rawConfig).trim();
-    }
-
+    const { apiKey, defaultFrom, format } = parseResendConfig(rawConfig);
     if (!apiKey) {
-      return json(
-        { ok: false, error: "RESEND_CONFIG was found, but no API key value could be read." },
+      return jsonResponse(
+        {
+          ok: false,
+          format,
+          error: "RESEND_CONFIG was found, but no API key value could be read."
+        },
         500
       );
     }
@@ -44,12 +90,8 @@ export async function onRequestPost(context) {
     const from = String(body.from || defaultFrom).trim();
 
     if (!to) {
-      return json({ ok: false, error: "Please provide a recipient email ('to')." }, 400);
+      return jsonResponse({ ok: false, error: "Please provide a recipient email ('to')." }, 400);
     }
-
-    const escapedMessage = message.replace(/[&<>"']/g, (ch) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])
-    );
 
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -61,44 +103,27 @@ export async function onRequestPost(context) {
         from,
         to: [to],
         subject,
-        html: `<div style="font-family:sans-serif;padding:12px;">
-                 <h2>GOMUTION Resend Test</h2>
-                 <p>${escapedMessage}</p>
+        html: `<div style="font-family:system-ui,sans-serif;padding:14px;line-height:1.5;">
+                 <h2 style="margin:0 0 8px;">GOMUTION Resend Test</h2>
+                 <p style="margin:0;">${escapeHtml(message)}</p>
                </div>`
       })
     });
 
     const data = await resendRes.json().catch(() => ({}));
 
-    return json(
+    return jsonResponse(
       {
         ok: resendRes.ok,
         status: resendRes.status,
         envKeyDetected: true,
+        format,
         keyPreview: apiKey.slice(0, 6) + "..." + apiKey.slice(-3),
         resendResponse: data
       },
       resendRes.ok ? 200 : resendRes.status
     );
   } catch (err) {
-    return json({ ok: false, error: String(err?.message || err) }, 500);
+    return jsonResponse({ ok: false, error: String(err?.message || err) }, 500);
   }
-}
-
-export async function onRequestGet(context) {
-  const { env } = context;
-  const raw = env.RESEND_CONFIG;
-  return new Response(
-    JSON.stringify(
-      {
-        ok: Boolean(raw),
-        envVar: "RESEND_CONFIG",
-        configured: Boolean(raw),
-        format: raw ? (String(raw).trim().startsWith("{") ? "json" : "string") : "missing"
-      },
-      null,
-      2
-    ),
-    { status: raw ? 200 : 500, headers: { "Content-Type": "application/json" } }
-  );
 }
